@@ -1,0 +1,253 @@
+<!-- ============================================================
+     SALARY AFTER TAX CALCULATOR (US)
+     Blogger-safe: scoped CSS (.salarytax-widget), unique JS names
+     ============================================================ -->
+
+<style>
+.salarytax-widget *, .salarytax-widget *::before, .salarytax-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.salarytax-widget {
+  font-family: 'Arial', 'Helvetica Neue', sans-serif;
+  background: #1c1c2e;
+  border-radius: 22px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.40);
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  color: #e8e8f8;
+}
+.salarytax-widget h2 { font-size: 1.5rem; color: #a8b8ff; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.salarytax-widget .salarytax-desc { font-size: 0.97rem; color: #8888b0; margin-bottom: 26px; line-height: 1.6; }
+.salarytax-widget label { display: block; font-size: 0.82rem; font-weight: 700; color: #a8b8ff; margin-bottom: 6px; letter-spacing: 0.07em; text-transform: uppercase; }
+.salarytax-widget input[type="text"], .salarytax-widget select {
+  width: 100%; padding: 13px 14px; font-size: 0.97rem; font-family: 'Courier New', monospace;
+  border: 2px solid #333360; border-radius: 10px; background: #12122a; color: #e8e8f8;
+  outline: none; transition: border-color 0.2s; margin-bottom: 20px; appearance: none;
+}
+.salarytax-widget input:focus, .salarytax-widget select:focus { border-color: #6878ff; }
+.salarytax-widget select option { background: #1c1c2e; }
+.salarytax-widget .salarytax-row { display: flex; gap: 16px; }
+.salarytax-widget .salarytax-col { flex: 1; }
+.salarytax-widget .salarytax-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.salarytax-widget button { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.salarytax-widget .salarytax-btn-calc { background: linear-gradient(135deg, #4858ff 0%, #8898ff 100%); color: #fff; box-shadow: 0 4px 20px rgba(72,88,255,0.4); }
+.salarytax-widget .salarytax-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(72,88,255,0.55); }
+.salarytax-widget .salarytax-btn-reset { background: #252540; color: #8888b0; border: 1.5px solid #333360; }
+.salarytax-widget .salarytax-btn-reset:hover { background: #303050; }
+.salarytax-widget .salarytax-error { display: none; background: #3a0020; border: 1.5px solid #ff6080; color: #ff9090; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.salarytax-widget .salarytax-result { display: none; background: linear-gradient(135deg, #1e2050 0%, #252870 100%); border: 1.5px solid #4858ff; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.salarytax-widget .salarytax-result-main { font-size: 2.1rem; font-weight: 800; color: #8898ff; text-align: center; margin-bottom: 10px; }
+.salarytax-widget .salarytax-result-detail { font-size: 0.93rem; color: #a0a0d0; text-align: center; line-height: 1.8; }
+.salarytax-widget .salarytax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.salarytax-widget .salarytax-grid-item { background: #12122a; border-radius: 8px; padding: 10px 12px; }
+.salarytax-widget .salarytax-grid-label { font-size: 0.78rem; color: #7878a0; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.salarytax-widget .salarytax-grid-val { font-size: 1.05rem; font-weight: 700; color: #a8b8ff; }
+.salarytax-widget .salarytax-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: transparent; color: #6878ff; border: 2px solid #4858ff; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.salarytax-widget .salarytax-copy-btn:hover { background: #4858ff; color: #fff; }
+.salarytax-widget .salarytax-steps { display: none; background: #12122a; border: 1.5px solid #252540; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.salarytax-widget .salarytax-steps h3 { font-size: 0.85rem; font-weight: 700; color: #a8b8ff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.salarytax-widget .salarytax-steps ol { padding-left: 18px; }
+.salarytax-widget .salarytax-steps li { font-size: 0.91rem; color: #8888b0; margin-bottom: 7px; line-height: 1.55; }
+.salarytax-widget .salarytax-disclaimer { font-size: 0.82rem; color: #5858a0; font-style: italic; margin-bottom: 20px; }
+.salarytax-widget .salarytax-how { border-top: 1.5px solid #252540; padding-top: 22px; margin-top: 22px; }
+.salarytax-widget .salarytax-how h3 { font-size: 1rem; font-weight: 700; color: #a8b8ff; margin-bottom: 10px; }
+.salarytax-widget .salarytax-how p { font-size: 0.91rem; color: #8888b0; line-height: 1.65; }
+.salarytax-widget .salarytax-faq { border-top: 1.5px solid #252540; padding-top: 22px; margin-top: 22px; }
+.salarytax-widget .salarytax-faq h3 { font-size: 1rem; font-weight: 700; color: #a8b8ff; margin-bottom: 16px; }
+.salarytax-widget .salarytax-faq-item { margin-bottom: 14px; }
+.salarytax-widget .salarytax-faq-q { font-size: 0.93rem; font-weight: 700; color: #c0c8ff; margin-bottom: 4px; }
+.salarytax-widget .salarytax-faq-a { font-size: 0.9rem; color: #8888b0; line-height: 1.6; }
+@media (max-width: 480px) {
+  .salarytax-widget { padding: 22px 16px; }
+  .salarytax-widget h2 { font-size: 1.2rem; }
+  .salarytax-widget .salarytax-row { flex-direction: column; gap: 0; }
+  .salarytax-widget .salarytax-result-main { font-size: 1.6rem; }
+  .salarytax-widget .salarytax-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="salarytax-widget" role="main" aria-label="Salary After Tax Calculator">
+  <h2>Salary After Tax Calculator – US Take-Home Pay Estimator</h2>
+  <p class="salarytax-desc">Estimate your annual, monthly, biweekly, and weekly take-home pay after federal income tax, Social Security (6.2%), and Medicare (1.45%) deductions. Enter your gross salary and filing status.</p>
+
+  <div class="salarytax-row">
+    <div class="salarytax-col">
+      <label for="salarytax-gross">Gross Annual Salary ($)</label>
+      <input type="text" id="salarytax-gross" placeholder="e.g. 75000" aria-label="Gross Annual Salary" />
+    </div>
+    <div class="salarytax-col">
+      <label for="salarytax-filing">Filing Status</label>
+      <select id="salarytax-filing" aria-label="Filing Status">
+        <option value="single">Single</option>
+        <option value="married">Married Filing Jointly</option>
+        <option value="hoh">Head of Household</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="salarytax-row">
+    <div class="salarytax-col">
+      <label for="salarytax-state-tax">Estimated State Tax Rate (%)</label>
+      <input type="text" id="salarytax-state-tax" placeholder="e.g. 5 (0 if no state tax)" aria-label="State Tax Rate" />
+    </div>
+    <div class="salarytax-col">
+      <label for="salarytax-401k">401(k) Contribution (% of salary)</label>
+      <input type="text" id="salarytax-401k" placeholder="e.g. 6 (optional)" aria-label="401k Contribution Percentage" />
+    </div>
+  </div>
+
+  <div class="salarytax-error" id="salarytax-error" role="alert" aria-live="polite"></div>
+
+  <div class="salarytax-btns">
+    <button class="salarytax-btn-calc" onclick="salarytaxCalculate()" aria-label="Calculate Take-Home Pay">Calculate Take-Home Pay</button>
+    <button class="salarytax-btn-reset" onclick="salarytaxReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="salarytax-result" id="salarytax-result" aria-live="polite">
+    <div class="salarytax-result-main" id="salarytax-main-result"></div>
+    <div class="salarytax-result-detail" id="salarytax-detail-result"></div>
+    <div class="salarytax-grid" id="salarytax-grid"></div>
+    <button class="salarytax-copy-btn" onclick="salarytaxCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="salarytax-steps" id="salarytax-steps">
+    <h3>Step-by-Step Calculation</h3>
+    <ol id="salarytax-steps-list"></ol>
+  </div>
+
+  <p class="salarytax-disclaimer">⚠️ This calculator uses 2024 federal tax brackets and standard deductions. It is an estimate only — consult a tax professional for exact figures.</p>
+
+  <div class="salarytax-how">
+    <h3>How This Salary Tax Calculator Works</h3>
+    <p>The calculator applies 2024 IRS federal income tax brackets and standard deductions ($14,600 single / $29,200 married / $21,900 head of household), then subtracts FICA taxes (Social Security 6.2% up to $168,600 wage base, Medicare 1.45%), your state tax estimate, and optional 401(k) contributions to give your estimated take-home pay.</p>
+  </div>
+
+  <div class="salarytax-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="salarytax-faq-item">
+      <div class="salarytax-faq-q">What is take-home pay after taxes in the US?</div>
+      <div class="salarytax-faq-a">Take-home pay is your gross salary minus federal income tax, Social Security tax (6.2%), Medicare tax (1.45%), and any state and local taxes. This calculator estimates all of these.</div>
+    </div>
+    <div class="salarytax-faq-item">
+      <div class="salarytax-faq-q">What are the 2024 federal income tax brackets?</div>
+      <div class="salarytax-faq-a">For 2024, the federal brackets are 10%, 12%, 22%, 24%, 32%, 35%, and 37%, applied progressively to taxable income after your standard deduction.</div>
+    </div>
+    <div class="salarytax-faq-item">
+      <div class="salarytax-faq-q">How does a 401(k) contribution reduce my taxes?</div>
+      <div class="salarytax-faq-a">Traditional 401(k) contributions are made pre-tax, reducing your taxable income and therefore your federal (and often state) income tax. The calculator reflects this reduction.</div>
+    </div>
+    <div class="salarytax-faq-item">
+      <div class="salarytax-faq-q">Does this include state income tax?</div>
+      <div class="salarytax-faq-a">You can enter your state's income tax rate manually. Nine US states have no state income tax (e.g., Texas, Florida, Nevada) — enter 0% in that field.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 2024 Federal Tax Brackets
+  var BRACKETS = {
+    single: [
+      {max:11600, rate:0.10}, {max:47150, rate:0.12}, {max:100525, rate:0.22},
+      {max:191950, rate:0.24}, {max:243725, rate:0.32}, {max:609350, rate:0.35}, {max:Infinity, rate:0.37}
+    ],
+    married: [
+      {max:23200, rate:0.10}, {max:94300, rate:0.12}, {max:201050, rate:0.22},
+      {max:383900, rate:0.24}, {max:487450, rate:0.32}, {max:731200, rate:0.35}, {max:Infinity, rate:0.37}
+    ],
+    hoh: [
+      {max:16550, rate:0.10}, {max:63100, rate:0.12}, {max:100500, rate:0.22},
+      {max:191950, rate:0.24}, {max:243700, rate:0.32}, {max:609350, rate:0.35}, {max:Infinity, rate:0.37}
+    ]
+  };
+  var STANDARD_DEDUCTION = { single: 14600, married: 29200, hoh: 21900 };
+  var SS_WAGE_BASE = 168600;
+
+  function salarytaxFederalTax(taxableIncome, filingStatus) {
+    var brackets = BRACKETS[filingStatus];
+    var tax = 0, prev = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      if (taxableIncome <= 0) break;
+      var chunk = Math.min(taxableIncome, brackets[i].max - prev);
+      tax += chunk * brackets[i].rate;
+      taxableIncome -= chunk;
+      prev = brackets[i].max;
+    }
+    return tax;
+  }
+  function salarytaxFmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  window.salarytaxCalculate = function() {
+    var grossVal = document.getElementById('salarytax-gross').value.replace(/[^0-9.]/g,'');
+    var filing = document.getElementById('salarytax-filing').value;
+    var stateVal = document.getElementById('salarytax-state-tax').value.replace(/[^0-9.]/g,'');
+    var k401Val = document.getElementById('salarytax-401k').value.replace(/[^0-9.]/g,'');
+    var errEl = document.getElementById('salarytax-error');
+    var resEl = document.getElementById('salarytax-result');
+    var stEl = document.getElementById('salarytax-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+
+    var gross = parseFloat(grossVal);
+    if (!grossVal || isNaN(gross) || gross <= 0) { errEl.textContent='⚠️ Please enter a valid gross annual salary.'; errEl.style.display='block'; return; }
+    if (gross > 10000000) { errEl.textContent='⚠️ Please enter a salary under $10,000,000.'; errEl.style.display='block'; return; }
+    var stateRate = stateVal ? parseFloat(stateVal)/100 : 0;
+    if (stateVal && (isNaN(stateRate*100) || stateRate*100 > 20)) { errEl.textContent='⚠️ State tax rate should be between 0% and 20%.'; errEl.style.display='block'; return; }
+    var k401Rate = k401Val ? parseFloat(k401Val)/100 : 0;
+    if (k401Val && (isNaN(k401Rate*100) || k401Rate*100 > 30)) { errEl.textContent='⚠️ 401(k) rate should be between 0% and 30%.'; errEl.style.display='block'; return; }
+
+    var k401 = gross * k401Rate;
+    var k401Max = 23000; // 2024 limit
+    k401 = Math.min(k401, k401Max);
+    var stdDeduct = STANDARD_DEDUCTION[filing];
+    var taxableIncome = Math.max(0, gross - k401 - stdDeduct);
+    var federalTax = salarytaxFederalTax(taxableIncome, filing);
+    var effectiveFedRate = gross > 0 ? federalTax / gross : 0;
+    var ssTax = Math.min(gross, SS_WAGE_BASE) * 0.062;
+    var medicareTax = gross * 0.0145;
+    var addlMedicare = gross > 200000 ? (gross - 200000) * 0.009 : 0; // single threshold simplified
+    var stateTax = gross * stateRate;
+    var totalDeductions = federalTax + ssTax + medicareTax + addlMedicare + stateTax + k401;
+    var takeHome = gross - totalDeductions;
+
+    document.getElementById('salarytax-main-result').textContent = salarytaxFmt(takeHome) + ' / year';
+    document.getElementById('salarytax-detail-result').innerHTML =
+      'Take-home pay after all deductions<br>' +
+      'Effective federal tax rate: <strong>' + (effectiveFedRate*100).toFixed(1) + '%</strong>';
+    document.getElementById('salarytax-grid').innerHTML =
+      '<div class="salarytax-grid-item"><div class="salarytax-grid-label">Monthly</div><div class="salarytax-grid-val">'+salarytaxFmt(takeHome/12)+'</div></div>' +
+      '<div class="salarytax-grid-item"><div class="salarytax-grid-label">Bi-Weekly</div><div class="salarytax-grid-val">'+salarytaxFmt(takeHome/26)+'</div></div>' +
+      '<div class="salarytax-grid-item"><div class="salarytax-grid-label">Weekly</div><div class="salarytax-grid-val">'+salarytaxFmt(takeHome/52)+'</div></div>' +
+      '<div class="salarytax-grid-item"><div class="salarytax-grid-label">Daily (260 days)</div><div class="salarytax-grid-val">'+salarytaxFmt(takeHome/260)+'</div></div>';
+
+    var sl = document.getElementById('salarytax-steps-list');
+    sl.innerHTML = '<li>Gross annual salary: <strong>'+salarytaxFmt(gross)+'</strong></li>' +
+      (k401>0?'<li>401(k) pre-tax contribution ('+( k401Rate*100).toFixed(1)+'%): <strong>−'+salarytaxFmt(k401)+'</strong></li>':'') +
+      '<li>Standard deduction ('+filing+'): <strong>−'+salarytaxFmt(stdDeduct)+'</strong></li>' +
+      '<li>Federal taxable income: <strong>'+salarytaxFmt(taxableIncome)+'</strong></li>' +
+      '<li>Federal income tax: <strong>−'+salarytaxFmt(federalTax)+'</strong> (effective rate: '+(effectiveFedRate*100).toFixed(2)+'%)</li>' +
+      '<li>Social Security (6.2% up to $168,600): <strong>−'+salarytaxFmt(ssTax)+'</strong></li>' +
+      '<li>Medicare (1.45%): <strong>−'+salarytaxFmt(medicareTax)+'</strong></li>' +
+      (addlMedicare>0?'<li>Additional Medicare (0.9% over $200K): <strong>−'+salarytaxFmt(addlMedicare)+'</strong></li>':'') +
+      (stateTax>0?'<li>State tax ('+( stateRate*100).toFixed(2)+'%): <strong>−'+salarytaxFmt(stateTax)+'</strong></li>':'') +
+      '<li>Estimated take-home pay: <strong>'+salarytaxFmt(takeHome)+'</strong></li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._salarytaxText = 'Take-Home: '+salarytaxFmt(takeHome)+'/yr | Monthly: '+salarytaxFmt(takeHome/12)+' | Bi-Weekly: '+salarytaxFmt(takeHome/26);
+  };
+  window.salarytaxReset = function() {
+    ['salarytax-gross','salarytax-state-tax','salarytax-401k'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('salarytax-filing').value='single';
+    document.getElementById('salarytax-error').style.display='none';
+    document.getElementById('salarytax-result').style.display='none';
+    document.getElementById('salarytax-steps').style.display='none';
+  };
+  window.salarytaxCopy = function() {
+    if (!window._salarytaxText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._salarytaxText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._salarytaxText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['salarytax-gross','salarytax-state-tax','salarytax-401k'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/[^0-9.]/g,'');
+    });
+  });
+})();
+</script>

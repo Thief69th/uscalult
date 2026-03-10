@@ -1,0 +1,250 @@
+<!-- ============================================================
+     DISCOUNT & SALES TAX CALCULATOR (US)
+     Blogger-safe: scoped CSS (.disctax-widget), unique JS names
+     ============================================================ -->
+<style>
+.disctax-widget *, .disctax-widget *::before, .disctax-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.disctax-widget {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  background: linear-gradient(145deg, #fff 0%, #f8fff8 100%);
+  border-radius: 22px;
+  box-shadow: 0 6px 36px rgba(0,140,60,0.14);
+  max-width: 560px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  border: 1.5px solid #a8e8c0;
+}
+.disctax-widget h2 { font-size: 1.45rem; color: #003a1a; font-weight: 900; margin-bottom: 8px; line-height: 1.3; }
+.disctax-widget .disctax-desc { font-size: 0.96rem; color: #2a7050; margin-bottom: 26px; line-height: 1.6; }
+.disctax-widget label { display: block; font-size: 0.82rem; font-weight: 800; color: #003a1a; margin-bottom: 5px; letter-spacing: 0.07em; text-transform: uppercase; }
+.disctax-widget input[type="text"] {
+  width: 100%; padding: 13px 14px; font-size: 1.05rem; font-family: 'Courier New', monospace;
+  border: 2px solid #90d8a8; border-radius: 10px; background: #fff; color: #003a1a;
+  outline: none; transition: border-color 0.2s; margin-bottom: 18px;
+}
+.disctax-widget input:focus { border-color: #18a050; }
+.disctax-widget .disctax-row { display: flex; gap: 14px; }
+.disctax-widget .disctax-col { flex: 1; }
+.disctax-widget .disctax-preset-wrap { margin-bottom: 8px; }
+.disctax-widget .disctax-preset-label { font-size: 0.82rem; font-weight: 800; color: #003a1a; margin-bottom: 6px; letter-spacing: 0.07em; text-transform: uppercase; }
+.disctax-widget .disctax-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.disctax-widget .disctax-preset-btn {
+  padding: 8px 14px; font-size: 0.9rem; font-weight: 800;
+  border: 2px solid #90d8a8; border-radius: 8px; background: #fff; color: #003a1a;
+  cursor: pointer; transition: all 0.15s;
+}
+.disctax-widget .disctax-preset-btn:hover, .disctax-widget .disctax-preset-btn.active {
+  background: #18a050; color: #fff; border-color: #18a050;
+}
+.disctax-widget .disctax-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.disctax-widget button.disctax-btn-calc, .disctax-widget button.disctax-btn-reset { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.disctax-widget .disctax-btn-calc { background: linear-gradient(135deg, #0a8040 0%, #20c060 100%); color: #fff; box-shadow: 0 4px 20px rgba(10,128,64,0.3); }
+.disctax-widget .disctax-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(10,128,64,0.45); }
+.disctax-widget .disctax-btn-reset { background: #d8f8e8; color: #2a7050; border: 1.5px solid #90d8a8; }
+.disctax-widget .disctax-btn-reset:hover { background: #b8ecd0; }
+.disctax-widget .disctax-error { display: none; background: #fff0f0; border: 1.5px solid #f09090; color: #b02020; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.disctax-widget .disctax-result { display: none; background: linear-gradient(135deg, #e8fff2 0%, #d0f8e8 100%); border: 2px solid #30c060; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.disctax-widget .disctax-result-main { font-size: 2.2rem; font-weight: 900; color: #0a6030; text-align: center; margin-bottom: 8px; }
+.disctax-widget .disctax-result-sub { font-size: 0.97rem; color: #2a7050; text-align: center; margin-bottom: 14px; }
+.disctax-widget .disctax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.disctax-widget .disctax-grid-item { background: #fff; border-radius: 9px; padding: 10px 12px; border: 1px solid #a8e8c0; }
+.disctax-widget .disctax-grid-label { font-size: 0.74rem; color: #5a9070; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+.disctax-widget .disctax-grid-val { font-size: 1.08rem; font-weight: 800; color: #003a1a; }
+.disctax-widget .disctax-savings-badge { background: #0a8040; color: #fff; border-radius: 10px; padding: 10px 16px; text-align: center; margin-bottom: 10px; font-size: 1rem; font-weight: 700; }
+.disctax-widget .disctax-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: #fff; color: #0a8040; border: 2px solid #0a8040; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.disctax-widget .disctax-copy-btn:hover { background: #0a8040; color: #fff; }
+.disctax-widget .disctax-steps { display: none; background: #d8f8e8; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.disctax-widget .disctax-steps h3 { font-size: 0.82rem; font-weight: 800; color: #003a1a; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.disctax-widget .disctax-steps ol { padding-left: 18px; }
+.disctax-widget .disctax-steps li { font-size: 0.91rem; color: #1a5038; margin-bottom: 7px; line-height: 1.55; }
+.disctax-widget .disctax-how { border-top: 1.5px solid #a8e8c0; padding-top: 22px; margin-top: 22px; }
+.disctax-widget .disctax-how h3 { font-size: 1rem; font-weight: 800; color: #003a1a; margin-bottom: 10px; }
+.disctax-widget .disctax-how p { font-size: 0.91rem; color: #2a7050; line-height: 1.65; }
+.disctax-widget .disctax-faq { border-top: 1.5px solid #a8e8c0; padding-top: 22px; margin-top: 22px; }
+.disctax-widget .disctax-faq h3 { font-size: 1rem; font-weight: 800; color: #003a1a; margin-bottom: 16px; }
+.disctax-widget .disctax-faq-item { margin-bottom: 14px; }
+.disctax-widget .disctax-faq-q { font-size: 0.93rem; font-weight: 700; color: #003a1a; margin-bottom: 4px; }
+.disctax-widget .disctax-faq-a { font-size: 0.9rem; color: #2a7050; line-height: 1.6; }
+@media (max-width: 480px) {
+  .disctax-widget { padding: 22px 16px; }
+  .disctax-widget h2 { font-size: 1.2rem; }
+  .disctax-widget .disctax-row { flex-direction: column; gap: 0; }
+  .disctax-widget .disctax-result-main { font-size: 1.7rem; }
+  .disctax-widget .disctax-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="disctax-widget" role="main" aria-label="Discount and Sales Tax Calculator">
+  <h2>Discount & Sales Tax Calculator – Final Price After Sale & Tax (US)</h2>
+  <p class="disctax-desc">Calculate the final price after applying a discount percentage and adding US sales tax. Perfect for shopping, budgeting, and Black Friday deals.</p>
+
+  <label for="disctax-price">Original Price ($)</label>
+  <input type="text" id="disctax-price" placeholder="e.g. 149.99" aria-label="Original Price" />
+
+  <div class="disctax-preset-wrap">
+    <div class="disctax-preset-label">Quick Discount %</div>
+    <div class="disctax-presets" id="disctax-presets">
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,5)" aria-label="5% discount">5%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,10)" aria-label="10% discount">10%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,15)" aria-label="15% discount">15%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,20)" aria-label="20% discount">20%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,25)" aria-label="25% discount">25%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,30)" aria-label="30% discount">30%</button>
+      <button class="disctax-preset-btn" onclick="disctaxSetDisc(this,50)" aria-label="50% discount">50%</button>
+    </div>
+  </div>
+
+  <div class="disctax-row">
+    <div class="disctax-col">
+      <label for="disctax-disc">Discount Percentage (%)</label>
+      <input type="text" id="disctax-disc" placeholder="e.g. 20" aria-label="Discount Percentage" />
+    </div>
+    <div class="disctax-col">
+      <label for="disctax-tax">Sales Tax Rate (%)</label>
+      <input type="text" id="disctax-tax" placeholder="e.g. 8.25" aria-label="Sales Tax Rate" />
+    </div>
+  </div>
+  <div class="disctax-row">
+    <div class="disctax-col">
+      <label for="disctax-qty">Quantity (optional)</label>
+      <input type="text" id="disctax-qty" placeholder="e.g. 3" aria-label="Quantity" />
+    </div>
+    <div class="disctax-col">
+      <label for="disctax-coupon">Additional Coupon ($)</label>
+      <input type="text" id="disctax-coupon" placeholder="e.g. 10 (optional)" aria-label="Coupon Amount" />
+    </div>
+  </div>
+
+  <div class="disctax-error" id="disctax-error" role="alert" aria-live="polite"></div>
+  <div class="disctax-btns">
+    <button class="disctax-btn-calc" onclick="disctaxCalculate()" aria-label="Calculate Final Price">Calculate Final Price</button>
+    <button class="disctax-btn-reset" onclick="disctaxReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="disctax-result" id="disctax-result" aria-live="polite">
+    <div class="disctax-savings-badge" id="disctax-savings-badge"></div>
+    <div class="disctax-result-main" id="disctax-main-result"></div>
+    <div class="disctax-result-sub" id="disctax-sub-result"></div>
+    <div class="disctax-grid" id="disctax-grid"></div>
+    <button class="disctax-copy-btn" onclick="disctaxCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="disctax-steps" id="disctax-steps">
+    <h3>Step-by-Step Calculation</h3>
+    <ol id="disctax-steps-list"></ol>
+  </div>
+
+  <div class="disctax-how">
+    <h3>How This Discount & Tax Calculator Works</h3>
+    <p>The discount is applied first to the original price to get the sale price. Any coupon dollar amount is subtracted next. Sales tax is then applied to the discounted price (standard US retail practice). If a quantity is entered, the total reflects that many items at the final per-unit price.</p>
+  </div>
+
+  <div class="disctax-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="disctax-faq-item">
+      <div class="disctax-faq-q">How do I calculate the price after a percentage discount?</div>
+      <div class="disctax-faq-a">Multiply the original price by (1 − discount%). For example, 30% off $149.99 = $149.99 × 0.70 = $104.99. This calculator does all of that instantly.</div>
+    </div>
+    <div class="disctax-faq-item">
+      <div class="disctax-faq-q">Is US sales tax applied before or after the discount?</div>
+      <div class="disctax-faq-a">In standard US retail, sales tax is applied after the discount — you pay tax on the sale price, not the original price. This calculator follows that convention.</div>
+    </div>
+    <div class="disctax-faq-item">
+      <div class="disctax-faq-q">What is the average US sales tax rate?</div>
+      <div class="disctax-faq-a">The combined average state and local sales tax rate in the US is approximately 7.12% (Tax Foundation, 2024). Rates vary widely — from 0% in states like Oregon to over 10% in some Tennessee cities.</div>
+    </div>
+    <div class="disctax-faq-item">
+      <div class="disctax-faq-q">Can I calculate the discount amount in dollars?</div>
+      <div class="disctax-faq-a">Yes! The results show both the dollar savings from the discount and the sales tax dollar amount added, so you can see the full price breakdown clearly.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var _disctaxDisc = null;
+  function dtFmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  window.disctaxSetDisc = function(btn, pct) {
+    _disctaxDisc = pct;
+    document.getElementById('disctax-disc').value = pct;
+    document.querySelectorAll('.disctax-preset-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+  };
+
+  window.disctaxCalculate = function() {
+    var priceVal = document.getElementById('disctax-price').value.replace(/[^0-9.]/g,'');
+    var discVal = document.getElementById('disctax-disc').value.replace(/[^0-9.]/g,'');
+    var taxVal = document.getElementById('disctax-tax').value.replace(/[^0-9.]/g,'');
+    var qtyVal = document.getElementById('disctax-qty').value.replace(/[^0-9]/g,'');
+    var couponVal = document.getElementById('disctax-coupon').value.replace(/[^0-9.]/g,'');
+    var errEl = document.getElementById('disctax-error');
+    var resEl = document.getElementById('disctax-result');
+    var stEl = document.getElementById('disctax-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+
+    var price = parseFloat(priceVal);
+    var disc = parseFloat(discVal||'0');
+    var taxRate = parseFloat(taxVal||'0')/100;
+    var qty = qtyVal ? parseInt(qtyVal,10) : 1;
+    var coupon = parseFloat(couponVal||'0');
+
+    if (!priceVal||isNaN(price)||price<=0) { errEl.textContent='⚠️ Please enter a valid original price.'; errEl.style.display='block'; return; }
+    if (disc < 0 || disc > 100) { errEl.textContent='⚠️ Discount must be between 0% and 100%.'; errEl.style.display='block'; return; }
+    if (taxRate*100 < 0 || taxRate*100 > 20) { errEl.textContent='⚠️ Sales tax rate should be between 0% and 20%.'; errEl.style.display='block'; return; }
+    if (qty < 1) qty = 1;
+
+    var discountAmt = price * (disc/100);
+    var afterDiscount = price - discountAmt;
+    var afterCoupon = Math.max(0, afterDiscount - coupon);
+    var taxAmt = afterCoupon * taxRate;
+    var finalPerUnit = afterCoupon + taxAmt;
+    var totalFinal = finalPerUnit * qty;
+    var totalSavings = (price - afterCoupon) * qty;
+    var savingsPct = (totalSavings / (price * qty) * 100).toFixed(1);
+
+    document.getElementById('disctax-savings-badge').textContent = '💰 You save ' + dtFmt(totalSavings) + ' (' + savingsPct + '% off)!';
+    document.getElementById('disctax-main-result').textContent = dtFmt(totalFinal);
+    document.getElementById('disctax-sub-result').textContent = 'Final price' + (qty>1?' for '+qty+' items':'') + (taxRate>0?' including '+(taxRate*100).toFixed(2)+'% tax':'');
+    document.getElementById('disctax-grid').innerHTML =
+      '<div class="disctax-grid-item"><div class="disctax-grid-label">Original Price</div><div class="disctax-grid-val">'+dtFmt(price)+'</div></div>' +
+      '<div class="disctax-grid-item"><div class="disctax-grid-label">Discount ('+disc+'%)</div><div class="disctax-grid-val">−'+dtFmt(discountAmt)+'</div></div>' +
+      (coupon>0?'<div class="disctax-grid-item"><div class="disctax-grid-label">Coupon</div><div class="disctax-grid-val">−'+dtFmt(coupon)+'</div></div>':'') +
+      '<div class="disctax-grid-item"><div class="disctax-grid-label">Sale Price</div><div class="disctax-grid-val">'+dtFmt(afterCoupon)+'</div></div>' +
+      (taxAmt>0?'<div class="disctax-grid-item"><div class="disctax-grid-label">Sales Tax</div><div class="disctax-grid-val">+'+dtFmt(taxAmt)+'</div></div>':'') +
+      (qty>1?'<div class="disctax-grid-item"><div class="disctax-grid-label">Per Unit</div><div class="disctax-grid-val">'+dtFmt(finalPerUnit)+'</div></div>':'');
+
+    var sl = document.getElementById('disctax-steps-list');
+    sl.innerHTML = '<li>Original price: <strong>'+dtFmt(price)+'</strong></li>' +
+      '<li>Discount: '+disc+'% → Save <strong>'+dtFmt(discountAmt)+'</strong> → Sale price: <strong>'+dtFmt(afterDiscount)+'</strong></li>' +
+      (coupon>0?'<li>Coupon deduction: <strong>−'+dtFmt(coupon)+'</strong> → After coupon: <strong>'+dtFmt(afterCoupon)+'</strong></li>':'') +
+      (taxAmt>0?'<li>Sales tax ('+(taxRate*100).toFixed(2)+'% on '+dtFmt(afterCoupon)+'): <strong>+'+dtFmt(taxAmt)+'</strong></li>':'') +
+      '<li>Final price per unit: <strong>'+dtFmt(finalPerUnit)+'</strong></li>' +
+      (qty>1?'<li>Total for '+qty+' units: <strong>'+dtFmt(totalFinal)+'</strong></li>':'') +
+      '<li>Total savings: <strong>'+dtFmt(totalSavings)+' ('+savingsPct+'% off original price)</strong></li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._disctaxText = 'Final Price: '+dtFmt(totalFinal)+' | You save: '+dtFmt(totalSavings)+' ('+savingsPct+'% off) | Sale price before tax: '+dtFmt(afterCoupon);
+  };
+  window.disctaxReset = function() {
+    ['disctax-price','disctax-disc','disctax-tax','disctax-qty','disctax-coupon'].forEach(function(id){document.getElementById(id).value='';});
+    document.querySelectorAll('.disctax-preset-btn').forEach(function(b){b.classList.remove('active');});
+    _disctaxDisc = null;
+    document.getElementById('disctax-error').style.display='none';
+    document.getElementById('disctax-result').style.display='none';
+    document.getElementById('disctax-steps').style.display='none';
+  };
+  window.disctaxCopy = function() {
+    if (!window._disctaxText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._disctaxText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._disctaxText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['disctax-price','disctax-disc','disctax-tax','disctax-qty','disctax-coupon'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(id==='disctax-qty'?/[^0-9]/g:/[^0-9.]/g,'');
+    });
+  });
+  document.getElementById('disctax-disc').addEventListener('input', function() {
+    document.querySelectorAll('.disctax-preset-btn').forEach(function(b){b.classList.remove('active');});
+  });
+})();
+</script>

@@ -1,0 +1,221 @@
+<!-- ============================================================
+     CAR LOAN PAYMENT CALCULATOR (US)
+     Blogger-safe: scoped CSS (.carloan-widget), unique JS names
+     ============================================================ -->
+<style>
+.carloan-widget *, .carloan-widget *::before, .carloan-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.carloan-widget {
+  font-family: 'Impact', 'Arial Narrow', Arial, sans-serif;
+  background: linear-gradient(160deg, #18181f 0%, #232333 100%);
+  border-radius: 22px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+  max-width: 580px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  color: #f0f0ff;
+  border: 1.5px solid #303050;
+}
+.carloan-widget h2 { font-size: 1.5rem; color: #ff8020; font-weight: 900; margin-bottom: 8px; line-height: 1.2; letter-spacing: -0.5px; }
+.carloan-widget .carloan-desc { font-size: 0.95rem; color: #9090b0; margin-bottom: 26px; line-height: 1.6; font-family: Arial, sans-serif; font-weight: 400; }
+.carloan-widget label { display: block; font-size: 0.8rem; font-weight: 700; color: #ff8020; margin-bottom: 5px; letter-spacing: 0.08em; font-family: Arial, sans-serif; }
+.carloan-widget input[type="text"], .carloan-widget select {
+  width: 100%; padding: 12px 14px; font-size: 0.97rem; font-family: 'Courier New', monospace;
+  border: 2px solid #383858; border-radius: 10px; background: #10101a; color: #f0f0ff;
+  outline: none; transition: border-color 0.2s; margin-bottom: 18px; appearance: none;
+}
+.carloan-widget input:focus, .carloan-widget select:focus { border-color: #ff8020; }
+.carloan-widget select option { background: #18181f; }
+.carloan-widget .carloan-row { display: flex; gap: 14px; }
+.carloan-widget .carloan-col { flex: 1; }
+.carloan-widget .carloan-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.carloan-widget button { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 900; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; font-family: inherit; letter-spacing: 0.04em; }
+.carloan-widget .carloan-btn-calc { background: linear-gradient(135deg, #e06010 0%, #ff9030 100%); color: #fff; box-shadow: 0 4px 20px rgba(224,96,16,0.4); }
+.carloan-widget .carloan-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(224,96,16,0.55); }
+.carloan-widget .carloan-btn-reset { background: #252538; color: #9090b0; border: 1.5px solid #383858; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-btn-reset:hover { background: #303048; }
+.carloan-widget .carloan-error { display: none; background: #3a0010; border: 1.5px solid #ff4060; color: #ff8090; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-result { display: none; background: linear-gradient(135deg, #1e1e2e 0%, #252548 100%); border: 1.5px solid #ff8020; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.carloan-widget .carloan-result-main { font-size: 2.2rem; font-weight: 900; color: #ff8020; text-align: center; margin-bottom: 10px; }
+.carloan-widget .carloan-result-detail { font-size: 0.93rem; color: #9090b0; text-align: center; line-height: 1.75; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.carloan-widget .carloan-grid-item { background: #10101a; border-radius: 9px; padding: 10px 12px; }
+.carloan-widget .carloan-grid-label { font-size: 0.75rem; color: #6060a0; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-grid-val { font-size: 1.05rem; font-weight: 700; color: #ff8020; font-family: 'Courier New', monospace; }
+.carloan-widget .carloan-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: transparent; color: #ff8020; border: 2px solid #ff8020; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-copy-btn:hover { background: #ff8020; color: #fff; }
+.carloan-widget .carloan-steps { display: none; background: #10101a; border: 1.5px solid #303050; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.carloan-widget .carloan-steps h3 { font-size: 0.82rem; font-weight: 700; color: #ff8020; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.07em; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-steps ol { padding-left: 18px; }
+.carloan-widget .carloan-steps li { font-size: 0.91rem; color: #8080a0; margin-bottom: 7px; line-height: 1.55; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-how { border-top: 1.5px solid #303050; padding-top: 22px; margin-top: 22px; }
+.carloan-widget .carloan-how h3 { font-size: 1rem; font-weight: 700; color: #ff8020; margin-bottom: 10px; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-how p { font-size: 0.91rem; color: #9090b0; line-height: 1.65; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-faq { border-top: 1.5px solid #303050; padding-top: 22px; margin-top: 22px; }
+.carloan-widget .carloan-faq h3 { font-size: 1rem; font-weight: 700; color: #ff8020; margin-bottom: 16px; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-faq-item { margin-bottom: 14px; }
+.carloan-widget .carloan-faq-q { font-size: 0.93rem; font-weight: 700; color: #c0c0e0; margin-bottom: 4px; font-family: Arial, sans-serif; }
+.carloan-widget .carloan-faq-a { font-size: 0.9rem; color: #8080a0; line-height: 1.6; font-family: Arial, sans-serif; }
+@media (max-width: 480px) {
+  .carloan-widget { padding: 22px 16px; }
+  .carloan-widget h2 { font-size: 1.25rem; }
+  .carloan-widget .carloan-row { flex-direction: column; gap: 0; }
+  .carloan-widget .carloan-result-main { font-size: 1.7rem; }
+  .carloan-widget .carloan-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="carloan-widget" role="main" aria-label="Car Loan Calculator">
+  <h2>Car Loan Payment Calculator – Monthly Auto Loan Estimator (US)</h2>
+  <p class="carloan-desc">Find your estimated monthly car payment. Enter the vehicle price, down payment, trade-in value, loan term, and interest rate to get your payment breakdown instantly.</p>
+
+  <div class="carloan-row">
+    <div class="carloan-col">
+      <label for="carloan-price">Vehicle Price ($)</label>
+      <input type="text" id="carloan-price" placeholder="e.g. 35000" aria-label="Vehicle Price" />
+    </div>
+    <div class="carloan-col">
+      <label for="carloan-down">Down Payment ($)</label>
+      <input type="text" id="carloan-down" placeholder="e.g. 5000" aria-label="Down Payment" />
+    </div>
+  </div>
+  <div class="carloan-row">
+    <div class="carloan-col">
+      <label for="carloan-tradein">Trade-In Value ($)</label>
+      <input type="text" id="carloan-tradein" placeholder="e.g. 8000 (optional)" aria-label="Trade-In Value" />
+    </div>
+    <div class="carloan-col">
+      <label for="carloan-salestax">Sales Tax Rate (%)</label>
+      <input type="text" id="carloan-salestax" placeholder="e.g. 8.5" aria-label="Sales Tax Rate" />
+    </div>
+  </div>
+  <div class="carloan-row">
+    <div class="carloan-col">
+      <label for="carloan-rate">Annual Interest Rate (%)</label>
+      <input type="text" id="carloan-rate" placeholder="e.g. 6.9" aria-label="Annual Interest Rate" />
+    </div>
+    <div class="carloan-col">
+      <label for="carloan-term">Loan Term</label>
+      <select id="carloan-term" aria-label="Loan Term">
+        <option value="24">24 Months (2 yr)</option>
+        <option value="36">36 Months (3 yr)</option>
+        <option value="48">48 Months (4 yr)</option>
+        <option value="60" selected>60 Months (5 yr)</option>
+        <option value="72">72 Months (6 yr)</option>
+        <option value="84">84 Months (7 yr)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="carloan-error" id="carloan-error" role="alert" aria-live="polite"></div>
+  <div class="carloan-btns">
+    <button class="carloan-btn-calc" onclick="carloanCalculate()" aria-label="Calculate Payment">CALCULATE PAYMENT</button>
+    <button class="carloan-btn-reset" onclick="carloanReset()" aria-label="Reset">RESET</button>
+  </div>
+
+  <div class="carloan-result" id="carloan-result" aria-live="polite">
+    <div class="carloan-result-main" id="carloan-main-result"></div>
+    <div class="carloan-result-detail" id="carloan-detail-result"></div>
+    <div class="carloan-grid" id="carloan-grid"></div>
+    <button class="carloan-copy-btn" onclick="carloanCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="carloan-steps" id="carloan-steps">
+    <h3>Step-by-Step Calculation</h3>
+    <ol id="carloan-steps-list"></ol>
+  </div>
+
+  <div class="carloan-how">
+    <h3>How This Car Loan Calculator Works</h3>
+    <p>Enter the vehicle price, down payment, trade-in value, applicable sales tax, loan interest rate, and term. The calculator first computes the taxable amount (price minus trade-in), adds sales tax, then subtracts the down payment to get the financed amount. It then applies the standard amortization formula to compute the monthly payment.</p>
+  </div>
+
+  <div class="carloan-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="carloan-faq-item">
+      <div class="carloan-faq-q">What is a good interest rate for a car loan in the US?</div>
+      <div class="carloan-faq-a">In 2024, average auto loan rates range from about 5% to 12% depending on credit score and lender. Buyers with excellent credit (720+) typically qualify for rates under 6%.</div>
+    </div>
+    <div class="carloan-faq-item">
+      <div class="carloan-faq-q">Should I choose a 60-month or 72-month car loan?</div>
+      <div class="carloan-faq-a">A 60-month loan has higher payments but less total interest. A 72-month loan lowers payments but you'll pay more interest overall and risk being "underwater" on the loan.</div>
+    </div>
+    <div class="carloan-faq-item">
+      <div class="carloan-faq-q">How does a trade-in affect my car loan?</div>
+      <div class="carloan-faq-a">A trade-in reduces the vehicle's purchase price before tax is applied (in most US states), effectively lowering the amount you need to finance.</div>
+    </div>
+    <div class="carloan-faq-item">
+      <div class="carloan-faq-q">What is the average monthly car payment in the US?</div>
+      <div class="carloan-faq-a">According to Experian data, the average monthly new car payment in the US is around $700–$750, while used car payments average around $500–$550 (2024 figures).</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function clFmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function clFmtInt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  window.carloanCalculate = function() {
+    var price = parseFloat(document.getElementById('carloan-price').value.replace(/[^0-9.]/g,''));
+    var down = parseFloat(document.getElementById('carloan-down').value.replace(/[^0-9.]/g,'')||'0');
+    var tradein = parseFloat(document.getElementById('carloan-tradein').value.replace(/[^0-9.]/g,'')||'0');
+    var taxRate = parseFloat(document.getElementById('carloan-salestax').value.replace(/[^0-9.]/g,'')||'0')/100;
+    var rate = parseFloat(document.getElementById('carloan-rate').value.replace(/[^0-9.]/g,''));
+    var n = parseInt(document.getElementById('carloan-term').value, 10);
+    var errEl = document.getElementById('carloan-error');
+    var resEl = document.getElementById('carloan-result');
+    var stEl = document.getElementById('carloan-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+
+    if (isNaN(price)||price<=0) { errEl.textContent='⚠️ Please enter a valid vehicle price.'; errEl.style.display='block'; return; }
+    if (isNaN(rate)||rate<=0||rate>50) { errEl.textContent='⚠️ Please enter a valid annual interest rate.'; errEl.style.display='block'; return; }
+    if (down < 0) down = 0;
+    if (tradein < 0) tradein = 0;
+
+    var taxableAmount = Math.max(0, price - tradein);
+    var salesTaxAmount = taxableAmount * taxRate;
+    var totalFinanced = Math.max(0, price + salesTaxAmount - tradein - down);
+    var r = (rate/100)/12;
+    var monthly = r > 0 ? totalFinanced * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1) : totalFinanced/n;
+    var totalCost = monthly * n;
+    var totalInterest = totalCost - totalFinanced;
+
+    document.getElementById('carloan-main-result').textContent = clFmt(monthly) + ' / mo';
+    document.getElementById('carloan-detail-result').innerHTML =
+      n + '-month loan at ' + rate + '% APR<br>' +
+      'Financed amount: <strong>' + clFmtInt(totalFinanced) + '</strong>';
+    document.getElementById('carloan-grid').innerHTML =
+      '<div class="carloan-grid-item"><div class="carloan-grid-label">Total Interest</div><div class="carloan-grid-val">'+clFmtInt(totalInterest)+'</div></div>' +
+      '<div class="carloan-grid-item"><div class="carloan-grid-label">Total Cost</div><div class="carloan-grid-val">'+clFmtInt(totalCost)+'</div></div>' +
+      '<div class="carloan-grid-item"><div class="carloan-grid-label">Sales Tax</div><div class="carloan-grid-val">'+clFmt(salesTaxAmount)+'</div></div>' +
+      '<div class="carloan-grid-item"><div class="carloan-grid-label">Loan Term</div><div class="carloan-grid-val">'+n+' months</div></div>';
+
+    var sl = document.getElementById('carloan-steps-list');
+    sl.innerHTML = '<li>Vehicle price: <strong>'+clFmtInt(price)+'</strong></li>' +
+      (tradein>0?'<li>Trade-in value: <strong>−'+clFmtInt(tradein)+'</strong> → Taxable amount: <strong>'+clFmtInt(taxableAmount)+'</strong></li>':'') +
+      (salesTaxAmount>0?'<li>Sales tax ('+( taxRate*100).toFixed(2)+'%): <strong>+'+clFmt(salesTaxAmount)+'</strong></li>':'') +
+      (down>0?'<li>Down payment: <strong>−'+clFmtInt(down)+'</strong></li>':'') +
+      '<li>Amount to finance: <strong>'+clFmtInt(totalFinanced)+'</strong></li>' +
+      '<li>Monthly rate (r): '+rate+'% ÷ 12 = <strong>'+(r*100).toFixed(5)+'%</strong></li>' +
+      '<li>Amortization → Monthly payment: <strong>'+clFmt(monthly)+'</strong></li>' +
+      '<li>Total paid over '+n+' months: <strong>'+clFmtInt(totalCost)+'</strong> (Interest: '+clFmtInt(totalInterest)+')</li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._carloanText = 'Monthly: '+clFmt(monthly)+' | '+n+' mo | APR: '+rate+'% | Total Interest: '+clFmtInt(totalInterest);
+  };
+  window.carloanReset = function() {
+    ['carloan-price','carloan-down','carloan-tradein','carloan-salestax','carloan-rate'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('carloan-term').value='60';
+    document.getElementById('carloan-error').style.display='none';
+    document.getElementById('carloan-result').style.display='none';
+    document.getElementById('carloan-steps').style.display='none';
+  };
+  window.carloanCopy = function() {
+    if (!window._carloanText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._carloanText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._carloanText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['carloan-price','carloan-down','carloan-tradein','carloan-salestax','carloan-rate'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) { e.target.value = e.target.value.replace(/[^0-9.]/g,''); });
+  });
+})();
+</script>

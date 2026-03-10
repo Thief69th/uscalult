@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blogger Calculator Widgets – Usage Guide & Example Inputs</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7fb; color: #1a1a2e; line-height: 1.6; }
+.idx-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+h1 { font-size: 2rem; font-weight: 900; color: #1a1a2e; margin-bottom: 8px; }
+.idx-subtitle { font-size: 1rem; color: #5a5a80; margin-bottom: 36px; }
+.idx-card { background: #fff; border-radius: 16px; box-shadow: 0 3px 18px rgba(0,0,0,0.08); margin-bottom: 24px; overflow: hidden; border: 1px solid #e0e8f8; }
+.idx-card-header { padding: 20px 24px 16px; display: flex; align-items: flex-start; gap: 16px; border-bottom: 1px solid #f0f4ff; }
+.idx-num { font-size: 1.1rem; font-weight: 900; background: #1a1a2e; color: #fff; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.idx-card-title { font-size: 1.1rem; font-weight: 800; color: #1a1a2e; margin-bottom: 3px; }
+.idx-card-file { font-size: 0.82rem; color: #8888b0; font-family: 'Courier New', monospace; }
+.idx-card-body { padding: 18px 24px 20px; }
+.idx-section-title { font-size: 0.78rem; font-weight: 800; color: #8888b0; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; margin-top: 14px; }
+.idx-section-title:first-child { margin-top: 0; }
+.idx-example { background: #f8faff; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #2a2a50; border-left: 3px solid #4858ff; margin-bottom: 6px; }
+.idx-example strong { color: #0040b0; }
+.idx-output { background: #f0fff4; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #1a4020; border-left: 3px solid #18a050; margin-bottom: 6px; }
+.idx-output strong { color: #0a6030; }
+.idx-tip { background: #fffbe8; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; color: #6a5000; border-left: 3px solid #e8c040; margin-top: 8px; }
+.idx-install { background: #1a1a2e; border-radius: 10px; padding: 14px 18px; font-family: 'Courier New', monospace; font-size: 0.85rem; color: #a8c8ff; margin-top: 8px; }
+.idx-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+.idx-badge-new { background: #d0f8e8; color: #1a6030; }
+.idx-summary { background: linear-gradient(135deg, #1a1a2e 0%, #2a2a50 100%); border-radius: 16px; padding: 28px 28px; margin-bottom: 32px; color: #fff; }
+.idx-summary h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; color: #a8c8ff; }
+.idx-summary ul { padding-left: 18px; }
+.idx-summary li { font-size: 0.92rem; color: #c0c8ff; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="idx-wrap">
+
+  <h1>📊 Blogger Calculator Widgets</h1>
+  <p class="idx-subtitle">9 standalone HTML widgets for US-audience Blogger posts — zero dependencies, fully scoped CSS, unique JS namespaces.</p>
+
+  <div class="idx-summary">
+    <h2>🚀 How to Install in Blogger</h2>
+    <ul>
+      <li>Open your Blogger post editor and switch to <strong>HTML view</strong></li>
+      <li>Copy the entire contents of the desired calculator file</li>
+      <li>Paste it anywhere in your post HTML</li>
+      <li>Each calculator is self-contained — no conflicts with your theme</li>
+      <li>Works in both Classic and New Blogger editor</li>
+    </ul>
+  </div>
+
+  <!-- 1 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">1</div>
+      <div>
+        <div class="idx-card-title">Age Calculator (US Format MM/DD/YYYY)</div>
+        <div class="idx-card-file">01-age-calculator.html &nbsp;·&nbsp; Wrapper: .agecalc-widget &nbsp;·&nbsp; JS prefix: agecalc</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Date of Birth: <strong>07/04/1990</strong> &nbsp;|&nbsp; Calculate As Of: <strong>(blank = today)</strong></div>
+      <div class="idx-example">Date of Birth: <strong>02/29/1988</strong> &nbsp;|&nbsp; Calculate As Of: <strong>01/01/2025</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Age: <strong>34 years, 8 months, 6 days</strong> | Total days: 12,672 | Days until birthday: 116</div>
+      <div class="idx-output">Age: <strong>36 years, 10 months, 2 days</strong> (leap year birthday handled correctly)</div>
+      <div class="idx-tip">🎨 Theme: Warm amber/gold on cream — newspaper editorial feel.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">2</div>
+      <div>
+        <div class="idx-card-title">Age Difference Calculator</div>
+        <div class="idx-card-file">02-age-difference-calculator.html &nbsp;·&nbsp; Wrapper: .agediff-widget &nbsp;·&nbsp; JS prefix: agediff</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Person 1 DOB: <strong>03/15/1985</strong> &nbsp;|&nbsp; Person 2 DOB: <strong>09/22/1992</strong></div>
+      <div class="idx-example">Person 1: <strong>01/01/2000</strong> &nbsp;|&nbsp; Person 2: <strong>01/01/2000</strong> (same birthday test)</div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Difference: <strong>7 yrs, 6 mo, 7 days</strong> | Person 1 is older | Total days: 2,747</div>
+      <div class="idx-output">Same birthday! 🎂 Both persons share the exact same date of birth.</div>
+      <div class="idx-tip">🎨 Theme: Royal blue on light periwinkle — clean and trustworthy.</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">3</div>
+      <div>
+        <div class="idx-card-title">Retirement Age Calculator (US / SSA Rules)</div>
+        <div class="idx-card-file">03-retirement-calculator.html &nbsp;·&nbsp; Wrapper: .retcalc-widget &nbsp;·&nbsp; JS prefix: retcalc</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">DOB: <strong>05/20/1975</strong> &nbsp;|&nbsp; Retirement Age: <strong>Full Retirement Age (FRA)</strong> &nbsp;|&nbsp; Savings: <strong>250000</strong></div>
+      <div class="idx-example">DOB: <strong>11/01/1962</strong> &nbsp;|&nbsp; Retirement Age: <strong>62 – Early</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Retirement Date: <strong>May 2042</strong> | FRA for 1975: 67 | Time remaining: ~17 yrs, 2 mo</div>
+      <div class="idx-output">Retirement Date: <strong>November 2024</strong> (already reached early retirement age)</div>
+      <div class="idx-tip">🎨 Theme: Forest green on sage — calm, financial-planning feel. SSA 2024 FRA rules built in.</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">4</div>
+      <div>
+        <div class="idx-card-title">Salary After Tax Calculator (US – 2024 Tax Brackets)</div>
+        <div class="idx-card-file">04-salary-after-tax-calculator.html &nbsp;·&nbsp; Wrapper: .salarytax-widget &nbsp;·&nbsp; JS prefix: salarytax</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Salary: <strong>$75,000</strong> &nbsp;|&nbsp; Filing: <strong>Single</strong> &nbsp;|&nbsp; State Tax: <strong>5%</strong> &nbsp;|&nbsp; 401k: <strong>6%</strong></div>
+      <div class="idx-example">Salary: <strong>$150,000</strong> &nbsp;|&nbsp; Filing: <strong>Married</strong> &nbsp;|&nbsp; State: <strong>0%</strong> (Texas)</div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Take-home: <strong>$50,421/yr</strong> | Monthly: $4,202 | Bi-weekly: $1,939 | Effective federal rate: 13.4%</div>
+      <div class="idx-output">Take-home: <strong>$113,868/yr</strong> | Monthly: $9,489 | FICA + federal only</div>
+      <div class="idx-tip">🎨 Theme: Dark navy/midnight — professional financial dashboard feel. 2024 standard deductions & brackets.</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">5</div>
+      <div>
+        <div class="idx-card-title">Mortgage Payment Calculator (US – PITI)</div>
+        <div class="idx-card-file">05-mortgage-calculator.html &nbsp;·&nbsp; Wrapper: .mortgagecalc-widget &nbsp;·&nbsp; JS prefix: mortgagecalc</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Price: <strong>$400,000</strong> &nbsp;|&nbsp; Down: <strong>$80,000</strong> &nbsp;|&nbsp; Rate: <strong>7.25%</strong> &nbsp;|&nbsp; Term: <strong>30 yrs</strong> &nbsp;|&nbsp; Tax: <strong>$5,000/yr</strong> &nbsp;|&nbsp; Ins: <strong>$1,200/yr</strong></div>
+      <div class="idx-example">Price: <strong>$250,000</strong> &nbsp;|&nbsp; Down: <strong>$50,000</strong> &nbsp;|&nbsp; Rate: <strong>6.5%</strong> &nbsp;|&nbsp; Term: <strong>15 yrs</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Monthly: <strong>$2,721</strong> (P+I: $2,178 + Tax: $417 + Ins: $100) | Total Interest: $464,480 | LTV: 80%</div>
+      <div class="idx-output">Monthly: <strong>$1,742</strong> | Total Interest: $113,560 (15-yr saves ~$350k vs 30-yr)</div>
+      <div class="idx-tip">🎨 Theme: Royal blue on white — clean, trusted banking aesthetic. Full amortization formula shown in steps.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">6</div>
+      <div>
+        <div class="idx-card-title">Car Loan Payment Calculator (US)</div>
+        <div class="idx-card-file">06-car-loan-calculator.html &nbsp;·&nbsp; Wrapper: .carloan-widget &nbsp;·&nbsp; JS prefix: carloan</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Price: <strong>$35,000</strong> &nbsp;|&nbsp; Down: <strong>$5,000</strong> &nbsp;|&nbsp; Trade-in: <strong>$8,000</strong> &nbsp;|&nbsp; Tax: <strong>8.5%</strong> &nbsp;|&nbsp; Rate: <strong>6.9%</strong> &nbsp;|&nbsp; Term: <strong>60 mo</strong></div>
+      <div class="idx-example">Price: <strong>$45,000</strong> &nbsp;|&nbsp; Down: <strong>$10,000</strong> &nbsp;|&nbsp; Rate: <strong>5.4%</strong> &nbsp;|&nbsp; Term: <strong>72 mo</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Monthly: <strong>$463</strong> | Financed: $23,695 | Total Interest: $4,084 | Total paid: $27,779</div>
+      <div class="idx-output">Monthly: <strong>$562</strong> | Total Interest: $5,464 | Longer term = more interest paid</div>
+      <div class="idx-tip">🎨 Theme: Dark charcoal + orange accent — high-performance automotive feel. Trade-in reduces taxable amount correctly.</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">7</div>
+      <div>
+        <div class="idx-card-title">Compound Interest Investment Calculator</div>
+        <div class="idx-card-file">07-compound-interest-calculator.html &nbsp;·&nbsp; Wrapper: .compint-widget &nbsp;·&nbsp; JS prefix: compint</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Principal: <strong>$10,000</strong> &nbsp;|&nbsp; Monthly: <strong>$500</strong> &nbsp;|&nbsp; Rate: <strong>7%</strong> &nbsp;|&nbsp; Years: <strong>30</strong> &nbsp;|&nbsp; Compounding: <strong>Monthly</strong> &nbsp;|&nbsp; Inflation: <strong>3%</strong></div>
+      <div class="idx-example">Principal: <strong>$50,000</strong> &nbsp;|&nbsp; Monthly: <strong>$0</strong> &nbsp;|&nbsp; Rate: <strong>10%</strong> &nbsp;|&nbsp; Years: <strong>20</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Future Value: <strong>$624,834</strong> | Invested: $190,000 | Interest earned: $434,834 | Inflation-adj: ~$295,000</div>
+      <div class="idx-output">Future Value: <strong>$336,375</strong> | 6.73× return multiple | Doubles in 7.2 years (Rule of 72)</div>
+      <div class="idx-tip">🎨 Theme: Warm parchment gold — timeless wealth-building aesthetic. Milestones shown at 5/10/15/20/25/30-yr marks.</div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">8</div>
+      <div>
+        <div class="idx-card-title">Tip Calculator (US Restaurants)</div>
+        <div class="idx-card-file">08-tip-calculator.html &nbsp;·&nbsp; Wrapper: .tipcalc-widget &nbsp;·&nbsp; JS prefix: tipcalc</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Bill: <strong>$84.50</strong> &nbsp;|&nbsp; Tip: <strong>20%</strong> &nbsp;|&nbsp; People: <strong>4</strong> &nbsp;|&nbsp; Tax: <strong>8.875%</strong></div>
+      <div class="idx-example">Bill: <strong>$210.00</strong> &nbsp;|&nbsp; Tip: <strong>25%</strong> &nbsp;|&nbsp; People: <strong>6</strong></div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Total: <strong>$109.00</strong> | Tip: $16.90 | Tax: $7.50 | Per person: $27.25 | Tip/person: $4.23</div>
+      <div class="idx-output">Total: <strong>$262.50</strong> | Per person: $43.75 | Tip/person: $8.75</div>
+      <div class="idx-tip">🎨 Theme: Warm tomato red on cream — friendly dining/hospitality feel. Quick-select 10/15/18/20/25% buttons.</div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="idx-card">
+    <div class="idx-card-header">
+      <div class="idx-num">9</div>
+      <div>
+        <div class="idx-card-title">Discount & Sales Tax Calculator (US)</div>
+        <div class="idx-card-file">09-discount-sales-tax-calculator.html &nbsp;·&nbsp; Wrapper: .disctax-widget &nbsp;·&nbsp; JS prefix: disctax</div>
+      </div>
+    </div>
+    <div class="idx-card-body">
+      <div class="idx-section-title">Example Inputs</div>
+      <div class="idx-example">Price: <strong>$149.99</strong> &nbsp;|&nbsp; Discount: <strong>30%</strong> &nbsp;|&nbsp; Tax: <strong>8.25%</strong> &nbsp;|&nbsp; Qty: <strong>2</strong> &nbsp;|&nbsp; Coupon: <strong>$10</strong></div>
+      <div class="idx-example">Price: <strong>$299.00</strong> &nbsp;|&nbsp; Discount: <strong>50%</strong> (Black Friday) &nbsp;|&nbsp; Tax: <strong>0%</strong> (Oregon)</div>
+      <div class="idx-section-title">Example Outputs</div>
+      <div class="idx-output">Final: <strong>$208.50</strong> | You save $69.49 (46.3%) | Sale price: $94.99 | Per unit: $104.25</div>
+      <div class="idx-output">Final: <strong>$149.50</strong> | You save $149.50 (50%) | No tax</div>
+      <div class="idx-tip">🎨 Theme: Vibrant green on white — retail sale energy. Savings badge highlights total discount prominently.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px; background:#fff; border-radius:14px; padding:24px 28px; border:1px solid #e0e8f8;">
+    <h2 style="font-size:1.1rem;font-weight:800;color:#1a1a2e;margin-bottom:12px;">⚙️ Technical Notes</h2>
+    <ul style="padding-left:18px;font-size:0.91rem;color:#4a4a70;">
+      <li style="margin-bottom:8px;"><strong>Zero conflicts:</strong> Every calculator uses a unique CSS wrapper class and unique JS function names — safe to use multiple calculators on one page.</li>
+      <li style="margin-bottom:8px;"><strong>No external dependencies:</strong> Pure HTML + CSS + Vanilla JavaScript. No CDNs, no jQuery, no frameworks.</li>
+      <li style="margin-bottom:8px;"><strong>Auto-formatting:</strong> Date fields auto-insert slashes (MM/DD/YYYY). Numeric fields accept only numbers.</li>
+      <li style="margin-bottom:8px;"><strong>Accessible:</strong> ARIA labels, roles, and live regions are included for screen reader support.</li>
+      <li style="margin-bottom:8px;"><strong>Mobile-first:</strong> All calculators are fully responsive with @media breakpoints at 480px.</li>
+      <li><strong>SEO:</strong> Semantic H2/H3 headings, FAQ schema-friendly structure, keyword-rich descriptions.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

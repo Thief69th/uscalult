@@ -1,0 +1,221 @@
+<!-- ============================================================
+     MORTGAGE PAYMENT CALCULATOR (US)
+     Blogger-safe: scoped CSS (.mortgagecalc-widget), unique JS names
+     ============================================================ -->
+<style>
+.mortgagecalc-widget *, .mortgagecalc-widget *::before, .mortgagecalc-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.mortgagecalc-widget {
+  font-family: 'Verdana', 'Geneva', sans-serif;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 36px rgba(0,60,120,0.13);
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  border: 1.5px solid #cce0ff;
+}
+.mortgagecalc-widget h2 { font-size: 1.45rem; color: #003580; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.mortgagecalc-widget .mortgagecalc-desc { font-size: 0.95rem; color: #4060a0; margin-bottom: 26px; line-height: 1.6; }
+.mortgagecalc-widget label { display: block; font-size: 0.82rem; font-weight: 800; color: #003580; margin-bottom: 5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.mortgagecalc-widget input[type="text"], .mortgagecalc-widget select {
+  width: 100%; padding: 12px 14px; font-size: 0.96rem;
+  border: 2px solid #b0c8f0; border-radius: 10px; background: #f5f8ff; color: #003580;
+  outline: none; transition: border-color 0.2s; margin-bottom: 18px; appearance: none; font-family: 'Courier New', monospace;
+}
+.mortgagecalc-widget input:focus, .mortgagecalc-widget select:focus { border-color: #1a60e0; background: #fff; }
+.mortgagecalc-widget .mortgagecalc-row { display: flex; gap: 14px; }
+.mortgagecalc-widget .mortgagecalc-col { flex: 1; }
+.mortgagecalc-widget .mortgagecalc-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.mortgagecalc-widget button { flex: 1; padding: 13px; font-size: 0.96rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.mortgagecalc-widget .mortgagecalc-btn-calc { background: linear-gradient(135deg, #0050d0 0%, #3a88ff 100%); color: #fff; box-shadow: 0 4px 18px rgba(0,80,208,0.3); }
+.mortgagecalc-widget .mortgagecalc-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,80,208,0.4); }
+.mortgagecalc-widget .mortgagecalc-btn-reset { background: #eef3ff; color: #4060a0; border: 1.5px solid #b0c8f0; }
+.mortgagecalc-widget .mortgagecalc-btn-reset:hover { background: #d8e8ff; }
+.mortgagecalc-widget .mortgagecalc-error { display: none; background: #fff0f2; border: 1.5px solid #f0a0a8; color: #c02030; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.mortgagecalc-widget .mortgagecalc-result { display: none; background: linear-gradient(135deg, #eef4ff 0%, #dce8ff 100%); border: 1.5px solid #5588ff; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.mortgagecalc-widget .mortgagecalc-result-main { font-size: 2.1rem; font-weight: 800; color: #0040b0; text-align: center; margin-bottom: 8px; }
+.mortgagecalc-widget .mortgagecalc-result-sub { font-size: 0.95rem; color: #0040b0; text-align: center; margin-bottom: 14px; font-weight: 600; }
+.mortgagecalc-widget .mortgagecalc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mortgagecalc-widget .mortgagecalc-grid-item { background: #fff; border-radius: 9px; padding: 10px 14px; border: 1px solid #cce0ff; }
+.mortgagecalc-widget .mortgagecalc-grid-label { font-size: 0.76rem; color: #6080b0; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.mortgagecalc-widget .mortgagecalc-grid-val { font-size: 1.05rem; font-weight: 800; color: #003580; }
+.mortgagecalc-widget .mortgagecalc-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: #fff; color: #0050d0; border: 2px solid #0050d0; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.mortgagecalc-widget .mortgagecalc-copy-btn:hover { background: #0050d0; color: #fff; }
+.mortgagecalc-widget .mortgagecalc-steps { display: none; background: #f0f5ff; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.mortgagecalc-widget .mortgagecalc-steps h3 { font-size: 0.84rem; font-weight: 800; color: #003580; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.mortgagecalc-widget .mortgagecalc-steps ol { padding-left: 18px; }
+.mortgagecalc-widget .mortgagecalc-steps li { font-size: 0.91rem; color: #3050a0; margin-bottom: 7px; line-height: 1.55; }
+.mortgagecalc-widget .mortgagecalc-how { border-top: 1.5px solid #cce0ff; padding-top: 22px; margin-top: 22px; }
+.mortgagecalc-widget .mortgagecalc-how h3 { font-size: 1rem; font-weight: 800; color: #003580; margin-bottom: 10px; }
+.mortgagecalc-widget .mortgagecalc-how p { font-size: 0.91rem; color: #4060a0; line-height: 1.65; }
+.mortgagecalc-widget .mortgagecalc-faq { border-top: 1.5px solid #cce0ff; padding-top: 22px; margin-top: 22px; }
+.mortgagecalc-widget .mortgagecalc-faq h3 { font-size: 1rem; font-weight: 800; color: #003580; margin-bottom: 16px; }
+.mortgagecalc-widget .mortgagecalc-faq-item { margin-bottom: 14px; }
+.mortgagecalc-widget .mortgagecalc-faq-q { font-size: 0.93rem; font-weight: 700; color: #003580; margin-bottom: 4px; }
+.mortgagecalc-widget .mortgagecalc-faq-a { font-size: 0.9rem; color: #4060a0; line-height: 1.6; }
+@media (max-width: 480px) {
+  .mortgagecalc-widget { padding: 22px 16px; }
+  .mortgagecalc-widget h2 { font-size: 1.2rem; }
+  .mortgagecalc-widget .mortgagecalc-row { flex-direction: column; gap: 0; }
+  .mortgagecalc-widget .mortgagecalc-result-main { font-size: 1.6rem; }
+  .mortgagecalc-widget .mortgagecalc-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="mortgagecalc-widget" role="main" aria-label="Mortgage Payment Calculator">
+  <h2>Mortgage Payment Calculator – US Monthly Payment Estimator</h2>
+  <p class="mortgagecalc-desc">Calculate your monthly mortgage payment including principal, interest, property tax, and homeowner's insurance (PITI). Enter your loan details below.</p>
+
+  <div class="mortgagecalc-row">
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-price">Home Price ($)</label>
+      <input type="text" id="mortgagecalc-price" placeholder="e.g. 400000" aria-label="Home Price" />
+    </div>
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-down">Down Payment ($)</label>
+      <input type="text" id="mortgagecalc-down" placeholder="e.g. 80000" aria-label="Down Payment" />
+    </div>
+  </div>
+  <div class="mortgagecalc-row">
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-rate">Annual Interest Rate (%)</label>
+      <input type="text" id="mortgagecalc-rate" placeholder="e.g. 7.25" aria-label="Annual Interest Rate" />
+    </div>
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-term">Loan Term</label>
+      <select id="mortgagecalc-term" aria-label="Loan Term">
+        <option value="30">30 Years (Fixed)</option>
+        <option value="20">20 Years (Fixed)</option>
+        <option value="15">15 Years (Fixed)</option>
+        <option value="10">10 Years (Fixed)</option>
+      </select>
+    </div>
+  </div>
+  <div class="mortgagecalc-row">
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-tax">Annual Property Tax ($)</label>
+      <input type="text" id="mortgagecalc-tax" placeholder="e.g. 5000 (optional)" aria-label="Annual Property Tax" />
+    </div>
+    <div class="mortgagecalc-col">
+      <label for="mortgagecalc-ins">Annual Home Insurance ($)</label>
+      <input type="text" id="mortgagecalc-ins" placeholder="e.g. 1200 (optional)" aria-label="Annual Home Insurance" />
+    </div>
+  </div>
+
+  <div class="mortgagecalc-error" id="mortgagecalc-error" role="alert" aria-live="polite"></div>
+  <div class="mortgagecalc-btns">
+    <button class="mortgagecalc-btn-calc" onclick="mortgagecalcCalculate()" aria-label="Calculate Payment">Calculate Payment</button>
+    <button class="mortgagecalc-btn-reset" onclick="mortgagecalcReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="mortgagecalc-result" id="mortgagecalc-result" aria-live="polite">
+    <div class="mortgagecalc-result-main" id="mortgagecalc-main-result"></div>
+    <div class="mortgagecalc-result-sub" id="mortgagecalc-sub-result"></div>
+    <div class="mortgagecalc-grid" id="mortgagecalc-grid"></div>
+    <button class="mortgagecalc-copy-btn" onclick="mortgagecalcCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="mortgagecalc-steps" id="mortgagecalc-steps">
+    <h3>Step-by-Step Calculation</h3>
+    <ol id="mortgagecalc-steps-list"></ol>
+  </div>
+
+  <div class="mortgagecalc-how">
+    <h3>How This Mortgage Calculator Works</h3>
+    <p>The calculator uses the standard amortization formula: M = P[r(1+r)^n] / [(1+r)^n−1], where P is the principal loan amount, r is the monthly interest rate, and n is the total number of payments. Optional property tax and insurance are divided by 12 and added to the principal + interest payment to give your total monthly PITI payment.</p>
+  </div>
+
+  <div class="mortgagecalc-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="mortgagecalc-faq-item">
+      <div class="mortgagecalc-faq-q">How is a monthly mortgage payment calculated?</div>
+      <div class="mortgagecalc-faq-a">It's calculated using the amortization formula based on your loan amount, annual interest rate, and loan term in months. This calculator also adds optional property tax and insurance (PITI).</div>
+    </div>
+    <div class="mortgagecalc-faq-item">
+      <div class="mortgagecalc-faq-q">What is a good down payment for a US mortgage?</div>
+      <div class="mortgagecalc-faq-a">Conventional loans typically require 3–20%. A 20% down payment eliminates the need for Private Mortgage Insurance (PMI), which can save hundreds per month.</div>
+    </div>
+    <div class="mortgagecalc-faq-item">
+      <div class="mortgagecalc-faq-q">What is the difference between a 15-year and 30-year mortgage?</div>
+      <div class="mortgagecalc-faq-a">A 15-year mortgage has higher monthly payments but you pay significantly less in total interest. A 30-year mortgage has lower monthly payments but more total interest paid over the life of the loan.</div>
+    </div>
+    <div class="mortgagecalc-faq-item">
+      <div class="mortgagecalc-faq-q">Does this calculator include PMI?</div>
+      <div class="mortgagecalc-faq-a">PMI is not included automatically. If your down payment is less than 20%, add an estimated PMI cost (typically 0.5%–1.5% of the loan amount annually) to the insurance field as an approximation.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function mcFmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function mcFmtInt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  window.mortgagecalcCalculate = function() {
+    var priceVal = document.getElementById('mortgagecalc-price').value.replace(/[^0-9.]/g,'');
+    var downVal = document.getElementById('mortgagecalc-down').value.replace(/[^0-9.]/g,'');
+    var rateVal = document.getElementById('mortgagecalc-rate').value.replace(/[^0-9.]/g,'');
+    var term = parseInt(document.getElementById('mortgagecalc-term').value, 10);
+    var taxVal = document.getElementById('mortgagecalc-tax').value.replace(/[^0-9.]/g,'');
+    var insVal = document.getElementById('mortgagecalc-ins').value.replace(/[^0-9.]/g,'');
+    var errEl = document.getElementById('mortgagecalc-error');
+    var resEl = document.getElementById('mortgagecalc-result');
+    var stEl = document.getElementById('mortgagecalc-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+
+    var price = parseFloat(priceVal), down = parseFloat(downVal)||0, rate = parseFloat(rateVal);
+    if (!priceVal||isNaN(price)||price<=0) { errEl.textContent='⚠️ Enter a valid home price.'; errEl.style.display='block'; return; }
+    if (down < 0 || down >= price) { errEl.textContent='⚠️ Down payment must be between $0 and the home price.'; errEl.style.display='block'; return; }
+    if (!rateVal||isNaN(rate)||rate<=0||rate>30) { errEl.textContent='⚠️ Enter a valid annual interest rate (e.g., 7.25).'; errEl.style.display='block'; return; }
+
+    var principal = price - down;
+    var r = (rate/100)/12;
+    var n = term * 12;
+    var monthlyPI = principal * (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1);
+    var monthlyTax = taxVal ? parseFloat(taxVal)/12 : 0;
+    var monthlyIns = insVal ? parseFloat(insVal)/12 : 0;
+    var totalMonthly = monthlyPI + monthlyTax + monthlyIns;
+    var totalPaid = monthlyPI * n;
+    var totalInterest = totalPaid - principal;
+    var downPct = (down/price*100).toFixed(1);
+    var ltv = ((principal/price)*100).toFixed(1);
+
+    document.getElementById('mortgagecalc-main-result').textContent = mcFmt(totalMonthly) + ' / month';
+    document.getElementById('mortgagecalc-sub-result').textContent = 'Principal & Interest: ' + mcFmt(monthlyPI) + (monthlyTax>0||monthlyIns>0?' + Tax & Insurance':'');
+    document.getElementById('mortgagecalc-grid').innerHTML =
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Loan Amount</div><div class="mortgagecalc-grid-val">'+mcFmtInt(principal)+'</div></div>' +
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Down Payment</div><div class="mortgagecalc-grid-val">'+mcFmtInt(down)+' ('+downPct+'%)</div></div>' +
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Total Interest</div><div class="mortgagecalc-grid-val">'+mcFmtInt(totalInterest)+'</div></div>' +
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Total Paid (P+I)</div><div class="mortgagecalc-grid-val">'+mcFmtInt(totalPaid)+'</div></div>' +
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Loan-to-Value</div><div class="mortgagecalc-grid-val">'+ltv+'%</div></div>' +
+      '<div class="mortgagecalc-grid-item"><div class="mortgagecalc-grid-label">Loan Term</div><div class="mortgagecalc-grid-val">'+term+' yr / '+n+' mo</div></div>';
+
+    var sl = document.getElementById('mortgagecalc-steps-list');
+    sl.innerHTML = '<li>Home price: <strong>'+mcFmtInt(price)+'</strong> − Down payment: <strong>'+mcFmtInt(down)+'</strong> = Principal: <strong>'+mcFmtInt(principal)+'</strong></li>' +
+      '<li>Monthly rate (r): '+rate+'% ÷ 12 = <strong>'+(r*100).toFixed(5)+'%</strong></li>' +
+      '<li>Number of payments (n): '+term+' × 12 = <strong>'+n+'</strong></li>' +
+      '<li>Amortization formula: P[r(1+r)^n] / [(1+r)^n−1] = <strong>'+mcFmt(monthlyPI)+' / month</strong></li>' +
+      (monthlyTax>0?'<li>Monthly property tax: <strong>'+mcFmt(monthlyTax)+'</strong></li>':'') +
+      (monthlyIns>0?'<li>Monthly insurance: <strong>'+mcFmt(monthlyIns)+'</strong></li>':'') +
+      '<li>Total monthly payment (PITI): <strong>'+mcFmt(totalMonthly)+'</strong></li>' +
+      '<li>Total interest over '+term+' years: <strong>'+mcFmtInt(totalInterest)+'</strong></li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._mortgagecalcText = 'Monthly Payment: '+mcFmt(totalMonthly)+' | Loan: '+mcFmtInt(principal)+' | Rate: '+rate+'% | Term: '+term+' yrs | Total Interest: '+mcFmtInt(totalInterest);
+  };
+  window.mortgagecalcReset = function() {
+    ['mortgagecalc-price','mortgagecalc-down','mortgagecalc-rate','mortgagecalc-tax','mortgagecalc-ins'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('mortgagecalc-term').value='30';
+    document.getElementById('mortgagecalc-error').style.display='none';
+    document.getElementById('mortgagecalc-result').style.display='none';
+    document.getElementById('mortgagecalc-steps').style.display='none';
+  };
+  window.mortgagecalcCopy = function() {
+    if (!window._mortgagecalcText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._mortgagecalcText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._mortgagecalcText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['mortgagecalc-price','mortgagecalc-down','mortgagecalc-rate','mortgagecalc-tax','mortgagecalc-ins'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) { e.target.value = e.target.value.replace(/[^0-9.]/g,''); });
+  });
+})();
+</script>

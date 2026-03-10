@@ -1,0 +1,201 @@
+<!-- ============================================================
+     AGE DIFFERENCE CALCULATOR (US Format MM/DD/YYYY)
+     Blogger-safe: scoped CSS (.agediff-widget), unique JS names
+     ============================================================ -->
+
+<style>
+.agediff-widget *, .agediff-widget *::before, .agediff-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.agediff-widget {
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  background: #f0f4ff;
+  border-radius: 22px;
+  box-shadow: 0 6px 36px rgba(30,50,180,0.12);
+  max-width: 580px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  border: 1.5px solid #c8d4f8;
+}
+.agediff-widget h2 { font-size: 1.5rem; color: #1a2060; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.agediff-widget .agediff-desc { font-size: 0.97rem; color: #5060a0; margin-bottom: 28px; line-height: 1.6; }
+.agediff-widget .agediff-row { display: flex; gap: 18px; margin-bottom: 0; }
+.agediff-widget .agediff-col { flex: 1; }
+.agediff-widget label { display: block; font-size: 0.83rem; font-weight: 800; color: #1a2060; margin-bottom: 6px; letter-spacing: 0.07em; text-transform: uppercase; }
+.agediff-widget input[type="text"] {
+  width: 100%; padding: 13px 14px; font-size: 0.97rem; font-family: 'Courier New', monospace;
+  border: 2px solid #b8c8f0; border-radius: 10px; background: #fff; color: #1a2060;
+  outline: none; transition: border-color 0.2s; margin-bottom: 20px;
+}
+.agediff-widget input:focus { border-color: #3a5af0; }
+.agediff-widget .agediff-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.agediff-widget button { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.agediff-widget .agediff-btn-calc { background: linear-gradient(135deg, #2a4af0 0%, #6a8aff 100%); color: #fff; box-shadow: 0 4px 18px rgba(42,74,240,0.28); }
+.agediff-widget .agediff-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(42,74,240,0.38); }
+.agediff-widget .agediff-btn-reset { background: #e4eaff; color: #5060a0; border: 1.5px solid #b8c8f0; }
+.agediff-widget .agediff-btn-reset:hover { background: #d0daff; }
+.agediff-widget .agediff-error { display: none; background: #fff0f2; border: 1.5px solid #f0a0a8; color: #c0203a; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.agediff-widget .agediff-result { display: none; background: linear-gradient(135deg, #eef2ff 0%, #dce6ff 100%); border: 1.5px solid #8899f8; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.agediff-widget .agediff-result-main { font-size: 1.95rem; font-weight: 800; color: #2a4af0; text-align: center; margin-bottom: 10px; }
+.agediff-widget .agediff-result-detail { font-size: 0.93rem; color: #5060a0; text-align: center; line-height: 1.75; }
+.agediff-widget .agediff-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: #fff; color: #2a4af0; border: 2px solid #2a4af0; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.agediff-widget .agediff-copy-btn:hover { background: #2a4af0; color: #fff; }
+.agediff-widget .agediff-steps { display: none; background: #e4eaff; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.agediff-widget .agediff-steps h3 { font-size: 0.88rem; font-weight: 800; color: #1a2060; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.agediff-widget .agediff-steps ol { padding-left: 18px; }
+.agediff-widget .agediff-steps li { font-size: 0.91rem; color: #3040a0; margin-bottom: 6px; line-height: 1.5; }
+.agediff-widget .agediff-how { border-top: 1.5px solid #c8d4f8; padding-top: 22px; margin-top: 22px; }
+.agediff-widget .agediff-how h3 { font-size: 1rem; font-weight: 800; color: #1a2060; margin-bottom: 10px; }
+.agediff-widget .agediff-how p { font-size: 0.91rem; color: #5060a0; line-height: 1.65; }
+.agediff-widget .agediff-faq { border-top: 1.5px solid #c8d4f8; padding-top: 22px; margin-top: 22px; }
+.agediff-widget .agediff-faq h3 { font-size: 1rem; font-weight: 800; color: #1a2060; margin-bottom: 16px; }
+.agediff-widget .agediff-faq-item { margin-bottom: 14px; }
+.agediff-widget .agediff-faq-q { font-size: 0.93rem; font-weight: 700; color: #1a2060; margin-bottom: 4px; }
+.agediff-widget .agediff-faq-a { font-size: 0.9rem; color: #5060a0; line-height: 1.6; }
+@media (max-width: 480px) {
+  .agediff-widget { padding: 22px 16px; }
+  .agediff-widget h2 { font-size: 1.2rem; }
+  .agediff-widget .agediff-row { flex-direction: column; gap: 0; }
+  .agediff-widget .agediff-result-main { font-size: 1.5rem; }
+}
+</style>
+
+<div class="agediff-widget" role="main" aria-label="Age Difference Calculator">
+  <h2>Age Difference Calculator – How Many Years Apart Are You?</h2>
+  <p class="agediff-desc">Compare the ages of two people and find the exact difference in years, months, and days. Enter both dates of birth in US format (MM/DD/YYYY).</p>
+
+  <div class="agediff-row">
+    <div class="agediff-col">
+      <label for="agediff-dob1">Person 1 – Date of Birth</label>
+      <input type="text" id="agediff-dob1" placeholder="e.g. 03/15/1985" maxlength="10" aria-label="Person 1 Date of Birth" />
+    </div>
+    <div class="agediff-col">
+      <label for="agediff-dob2">Person 2 – Date of Birth</label>
+      <input type="text" id="agediff-dob2" placeholder="e.g. 09/22/1992" maxlength="10" aria-label="Person 2 Date of Birth" />
+    </div>
+  </div>
+
+  <div class="agediff-error" id="agediff-error" role="alert" aria-live="polite"></div>
+
+  <div class="agediff-btns">
+    <button class="agediff-btn-calc" onclick="agediffCalculate()" aria-label="Calculate Difference">Calculate Difference</button>
+    <button class="agediff-btn-reset" onclick="agediffReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="agediff-result" id="agediff-result" aria-live="polite">
+    <div class="agediff-result-main" id="agediff-main-result"></div>
+    <div class="agediff-result-detail" id="agediff-detail-result"></div>
+    <button class="agediff-copy-btn" onclick="agediffCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="agediff-steps" id="agediff-steps">
+    <h3>Step-by-Step Calculation</h3>
+    <ol id="agediff-steps-list"></ol>
+  </div>
+
+  <div class="agediff-how">
+    <h3>How This Age Difference Calculator Works</h3>
+    <p>Enter two dates of birth and the calculator subtracts the earlier date from the later one, computing the exact difference in years, months, and days. Leap years and varying month lengths are fully accounted for.</p>
+  </div>
+
+  <div class="agediff-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="agediff-faq-item">
+      <div class="agediff-faq-q">How do I calculate the age difference between two people?</div>
+      <div class="agediff-faq-a">Enter both dates of birth in MM/DD/YYYY format and click Calculate. The result shows the exact gap in years, months, and days.</div>
+    </div>
+    <div class="agediff-faq-item">
+      <div class="agediff-faq-q">Can I use this for couples or siblings?</div>
+      <div class="agediff-faq-a">Yes! This tool is perfect for finding the age gap between partners, siblings, or any two individuals.</div>
+    </div>
+    <div class="agediff-faq-item">
+      <div class="agediff-faq-q">Does birth order matter for the calculation?</div>
+      <div class="agediff-faq-a">No — the calculator automatically identifies the older person and always shows a positive difference regardless of entry order.</div>
+    </div>
+    <div class="agediff-faq-item">
+      <div class="agediff-faq-q">Is this calculator accurate for legal or medical purposes?</div>
+      <div class="agediff-faq-a">This tool provides highly accurate chronological differences, but for official documents always verify with a licensed professional.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function agediffParse(str) {
+    if (!str) return null;
+    var p = str.trim().split('/');
+    if (p.length !== 3) return null;
+    var m = parseInt(p[0],10), d = parseInt(p[1],10), y = parseInt(p[2],10);
+    if (isNaN(m)||isNaN(d)||isNaN(y)||m<1||m>12||d<1||d>31||y<1900||y>2100) return null;
+    var dt = new Date(y, m-1, d);
+    if (dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d) return null;
+    return dt;
+  }
+  function agediffFmt(dt) {
+    return String(dt.getMonth()+1).padStart(2,'0')+'/'+String(dt.getDate()).padStart(2,'0')+'/'+dt.getFullYear();
+  }
+
+  window.agediffCalculate = function() {
+    var v1 = document.getElementById('agediff-dob1').value;
+    var v2 = document.getElementById('agediff-dob2').value;
+    var errEl = document.getElementById('agediff-error');
+    var resEl = document.getElementById('agediff-result');
+    var stEl = document.getElementById('agediff-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+    if (!v1 || !v2) { errEl.textContent='⚠️ Please enter both dates of birth.'; errEl.style.display='block'; return; }
+    var d1 = agediffParse(v1), d2 = agediffParse(v2);
+    if (!d1) { errEl.textContent='⚠️ Person 1 date is invalid. Use MM/DD/YYYY.'; errEl.style.display='block'; return; }
+    if (!d2) { errEl.textContent='⚠️ Person 2 date is invalid. Use MM/DD/YYYY.'; errEl.style.display='block'; return; }
+    if (d1.getTime()===d2.getTime()) {
+      document.getElementById('agediff-main-result').textContent='Same birthday! 🎂';
+      document.getElementById('agediff-detail-result').textContent='Both persons share the exact same date of birth.';
+      resEl.style.display='block'; return;
+    }
+    var older = d1 < d2 ? d1 : d2;
+    var younger = d1 < d2 ? d2 : d1;
+    var olderLabel = d1 < d2 ? 'Person 1' : 'Person 2';
+    var youngerLabel = d1 < d2 ? 'Person 2' : 'Person 1';
+
+    var years = younger.getFullYear() - older.getFullYear();
+    var months = younger.getMonth() - older.getMonth();
+    var days = younger.getDate() - older.getDate();
+    if (days < 0) { months--; var pm = new Date(younger.getFullYear(), younger.getMonth(), 0); days += pm.getDate(); }
+    if (months < 0) { years--; months += 12; }
+    var totalDays = Math.floor((younger - older)/(86400000));
+    var totalWeeks = Math.floor(totalDays/7);
+
+    document.getElementById('agediff-main-result').textContent = years + ' yr' + (years!==1?'s':'') + ', ' + months + ' mo, ' + days + ' day' + (days!==1?'s':'');
+    document.getElementById('agediff-detail-result').innerHTML =
+      olderLabel + ' is older (born ' + agediffFmt(older) + ')<br>' +
+      youngerLabel + ' is younger (born ' + agediffFmt(younger) + ')<br>' +
+      '📅 Total days apart: <strong>' + totalDays.toLocaleString() + '</strong> &nbsp;|&nbsp; Total weeks: <strong>' + totalWeeks.toLocaleString() + '</strong>';
+
+    var sl = document.getElementById('agediff-steps-list');
+    sl.innerHTML = '<li>' + olderLabel + ' DOB (older): <strong>' + agediffFmt(older) + '</strong></li>' +
+      '<li>' + youngerLabel + ' DOB (younger): <strong>' + agediffFmt(younger) + '</strong></li>' +
+      '<li>Raw year difference: ' + younger.getFullYear() + ' − ' + older.getFullYear() + ' = <strong>' + (younger.getFullYear()-older.getFullYear()) + ' years</strong></li>' +
+      '<li>Adjust for partial year → <strong>' + years + ' full years</strong></li>' +
+      '<li>Remaining months: <strong>' + months + '</strong>, remaining days: <strong>' + days + '</strong></li>' +
+      '<li>Total elapsed days: <strong>' + totalDays.toLocaleString() + '</strong></li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._agediffText = 'Age difference: '+years+' yrs, '+months+' mo, '+days+' days | Total: '+totalDays.toLocaleString()+' days';
+  };
+  window.agediffReset = function() {
+    ['agediff-dob1','agediff-dob2'].forEach(function(id){document.getElementById(id).value='';});
+    document.getElementById('agediff-error').style.display='none';
+    document.getElementById('agediff-result').style.display='none';
+    document.getElementById('agediff-steps').style.display='none';
+  };
+  window.agediffCopy = function() {
+    if (!window._agediffText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._agediffText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._agediffText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['agediff-dob1','agediff-dob2'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) {
+      var v=e.target.value.replace(/\D/g,'');
+      if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2);
+      if(v.length>5) v=v.slice(0,5)+'/'+v.slice(5,9);
+      e.target.value=v;
+    });
+  });
+})();
+</script>

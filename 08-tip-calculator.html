@@ -1,0 +1,211 @@
+<!-- ============================================================
+     TIP CALCULATOR (US Restaurants)
+     Blogger-safe: scoped CSS (.tipcalc-widget), unique JS names
+     ============================================================ -->
+<style>
+.tipcalc-widget *, .tipcalc-widget *::before, .tipcalc-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.tipcalc-widget {
+  font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
+  background: #fff9f0;
+  border-radius: 22px;
+  box-shadow: 0 6px 36px rgba(200,80,0,0.13);
+  max-width: 540px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  border: 1.5px solid #ffd4a0;
+}
+.tipcalc-widget h2 { font-size: 1.5rem; color: #8a2000; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.tipcalc-widget .tipcalc-desc { font-size: 0.96rem; color: #b05020; margin-bottom: 26px; line-height: 1.6; }
+.tipcalc-widget label { display: block; font-size: 0.82rem; font-weight: 800; color: #8a2000; margin-bottom: 5px; letter-spacing: 0.07em; text-transform: uppercase; }
+.tipcalc-widget input[type="text"] {
+  width: 100%; padding: 13px 14px; font-size: 1.1rem; font-family: 'Courier New', monospace;
+  border: 2px solid #ffb880; border-radius: 10px; background: #fff; color: #5a1000;
+  outline: none; transition: border-color 0.2s; margin-bottom: 20px;
+}
+.tipcalc-widget input:focus { border-color: #e05000; }
+.tipcalc-widget .tipcalc-tip-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.tipcalc-widget .tipcalc-pct-btn {
+  flex: 1; min-width: 52px; padding: 10px 6px; font-size: 0.95rem; font-weight: 800;
+  border: 2px solid #ffb880; border-radius: 10px; background: #fff; color: #8a2000;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.tipcalc-widget .tipcalc-pct-btn:hover, .tipcalc-widget .tipcalc-pct-btn.active {
+  background: #e05000; color: #fff; border-color: #e05000;
+}
+.tipcalc-widget .tipcalc-custom-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.tipcalc-widget .tipcalc-custom-wrap label { margin-bottom: 0; white-space: nowrap; }
+.tipcalc-widget .tipcalc-custom-wrap input { margin-bottom: 0; }
+.tipcalc-widget .tipcalc-split-row { display: flex; gap: 14px; }
+.tipcalc-widget .tipcalc-split-col { flex: 1; }
+.tipcalc-widget .tipcalc-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.tipcalc-widget button.tipcalc-btn-calc, .tipcalc-widget button.tipcalc-btn-reset { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.tipcalc-widget .tipcalc-btn-calc { background: linear-gradient(135deg, #d04000 0%, #ff6820 100%); color: #fff; box-shadow: 0 4px 20px rgba(200,60,0,0.32); }
+.tipcalc-widget .tipcalc-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(200,60,0,0.45); }
+.tipcalc-widget .tipcalc-btn-reset { background: #ffe8d0; color: #b05020; border: 1.5px solid #ffb880; }
+.tipcalc-widget .tipcalc-btn-reset:hover { background: #ffd8b0; }
+.tipcalc-widget .tipcalc-error { display: none; background: #fff0f0; border: 1.5px solid #f08080; color: #c02020; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.tipcalc-widget .tipcalc-result { display: none; background: linear-gradient(135deg, #fff5e8 0%, #ffe8c8 100%); border: 2px solid #ff8030; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.tipcalc-widget .tipcalc-result-main { font-size: 2.2rem; font-weight: 800; color: #d04000; text-align: center; margin-bottom: 8px; }
+.tipcalc-widget .tipcalc-result-sub { font-size: 1rem; color: #8a2000; text-align: center; margin-bottom: 14px; font-weight: 600; }
+.tipcalc-widget .tipcalc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tipcalc-widget .tipcalc-grid-item { background: #fff; border-radius: 10px; padding: 10px 8px; text-align: center; border: 1px solid #ffd0a0; }
+.tipcalc-widget .tipcalc-grid-label { font-size: 0.72rem; color: #b07050; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.tipcalc-widget .tipcalc-grid-val { font-size: 1.05rem; font-weight: 800; color: #8a2000; }
+.tipcalc-widget .tipcalc-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: #fff; color: #d04000; border: 2px solid #d04000; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.tipcalc-widget .tipcalc-copy-btn:hover { background: #d04000; color: #fff; }
+.tipcalc-widget .tipcalc-how { border-top: 1.5px solid #ffd4a0; padding-top: 22px; margin-top: 22px; }
+.tipcalc-widget .tipcalc-how h3 { font-size: 1rem; font-weight: 800; color: #8a2000; margin-bottom: 10px; }
+.tipcalc-widget .tipcalc-how p { font-size: 0.91rem; color: #b05020; line-height: 1.65; }
+.tipcalc-widget .tipcalc-faq { border-top: 1.5px solid #ffd4a0; padding-top: 22px; margin-top: 22px; }
+.tipcalc-widget .tipcalc-faq h3 { font-size: 1rem; font-weight: 800; color: #8a2000; margin-bottom: 16px; }
+.tipcalc-widget .tipcalc-faq-item { margin-bottom: 14px; }
+.tipcalc-widget .tipcalc-faq-q { font-size: 0.93rem; font-weight: 700; color: #8a2000; margin-bottom: 4px; }
+.tipcalc-widget .tipcalc-faq-a { font-size: 0.9rem; color: #b05020; line-height: 1.6; }
+@media (max-width: 480px) {
+  .tipcalc-widget { padding: 22px 16px; }
+  .tipcalc-widget h2 { font-size: 1.2rem; }
+  .tipcalc-widget .tipcalc-split-row { flex-direction: column; gap: 0; }
+  .tipcalc-widget .tipcalc-result-main { font-size: 1.7rem; }
+  .tipcalc-widget .tipcalc-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<div class="tipcalc-widget" role="main" aria-label="Tip Calculator">
+  <h2>Tip Calculator – US Restaurant Gratuity & Bill Splitter</h2>
+  <p class="tipcalc-desc">Quickly calculate your tip and split the bill between friends. Select a tip percentage or enter a custom amount. Tipping standards for US restaurants are built in.</p>
+
+  <label for="tipcalc-bill">Restaurant Bill Amount ($)</label>
+  <input type="text" id="tipcalc-bill" placeholder="e.g. 84.50" aria-label="Restaurant Bill Amount" />
+
+  <label>Select Tip Percentage</label>
+  <div class="tipcalc-tip-btns" id="tipcalc-pct-btns">
+    <button class="tipcalc-pct-btn" onclick="tipcalcSetPct(this, 10)" aria-label="10% tip">10%</button>
+    <button class="tipcalc-pct-btn" onclick="tipcalcSetPct(this, 15)" aria-label="15% tip">15%</button>
+    <button class="tipcalc-pct-btn active" onclick="tipcalcSetPct(this, 18)" aria-label="18% tip">18%</button>
+    <button class="tipcalc-pct-btn" onclick="tipcalcSetPct(this, 20)" aria-label="20% tip">20%</button>
+    <button class="tipcalc-pct-btn" onclick="tipcalcSetPct(this, 25)" aria-label="25% tip">25%</button>
+  </div>
+
+  <div class="tipcalc-custom-wrap">
+    <label for="tipcalc-custom">Custom %</label>
+    <input type="text" id="tipcalc-custom" placeholder="e.g. 22" maxlength="4" aria-label="Custom Tip Percentage" style="margin-bottom:0" />
+  </div>
+
+  <div class="tipcalc-split-row">
+    <div class="tipcalc-split-col">
+      <label for="tipcalc-people">Split Between (# People)</label>
+      <input type="text" id="tipcalc-people" placeholder="e.g. 4" aria-label="Number of People" />
+    </div>
+    <div class="tipcalc-split-col">
+      <label for="tipcalc-tax">Sales Tax Rate (%)</label>
+      <input type="text" id="tipcalc-tax" placeholder="e.g. 8.875 (optional)" aria-label="Sales Tax Rate" />
+    </div>
+  </div>
+
+  <div class="tipcalc-error" id="tipcalc-error" role="alert" aria-live="polite"></div>
+  <div class="tipcalc-btns">
+    <button class="tipcalc-btn-calc" onclick="tipcalcCalculate()" aria-label="Calculate Tip">Calculate Tip</button>
+    <button class="tipcalc-btn-reset" onclick="tipcalcReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="tipcalc-result" id="tipcalc-result" aria-live="polite">
+    <div class="tipcalc-result-main" id="tipcalc-main-result"></div>
+    <div class="tipcalc-result-sub" id="tipcalc-sub-result"></div>
+    <div class="tipcalc-grid" id="tipcalc-grid"></div>
+    <button class="tipcalc-copy-btn" onclick="tipcalcCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="tipcalc-how">
+    <h3>How This Tip Calculator Works</h3>
+    <p>Enter your subtotal, select a tip percentage (or enter a custom %, as US restaurant norms typically range from 15%–20%), and optionally enter the number of diners to split the bill. Sales tax is applied to the subtotal only; tips are calculated on the pre-tax amount (standard US practice).</p>
+  </div>
+
+  <div class="tipcalc-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="tipcalc-faq-item">
+      <div class="tipcalc-faq-q">How much should I tip at a restaurant in the US?</div>
+      <div class="tipcalc-faq-a">The standard in the US is 15%–20% of the pre-tax bill for sit-down restaurants. 18%–20% is considered a good tip; 25% or more is excellent for exceptional service.</div>
+    </div>
+    <div class="tipcalc-faq-item">
+      <div class="tipcalc-faq-q">Do I tip on the pre-tax or post-tax amount?</div>
+      <div class="tipcalc-faq-a">Standard US practice is to tip on the pre-tax subtotal, which is what this calculator uses. Some diners choose to tip on the post-tax total as a gesture of generosity.</div>
+    </div>
+    <div class="tipcalc-faq-item">
+      <div class="tipcalc-faq-q">How do I split the bill evenly at a restaurant?</div>
+      <div class="tipcalc-faq-a">Enter the number of people in the "Split Between" field, and the calculator will show each person's share of both the tip and the total bill (including tax).</div>
+    </div>
+    <div class="tipcalc-faq-item">
+      <div class="tipcalc-faq-q">Should I tip on takeout orders?</div>
+      <div class="tipcalc-faq-a">For takeout, 10%–15% is appreciated but not mandatory. For delivery orders, 15%–20% (minimum $3–$5) is the widely recommended US standard.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var _tipcalcPct = 18;
+  function tcFmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  window.tipcalcSetPct = function(btn, pct) {
+    _tipcalcPct = pct;
+    document.getElementById('tipcalc-custom').value = '';
+    var btns = document.querySelectorAll('.tipcalc-pct-btn');
+    btns.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+  };
+
+  window.tipcalcCalculate = function() {
+    var billVal = document.getElementById('tipcalc-bill').value.replace(/[^0-9.]/g,'');
+    var customVal = document.getElementById('tipcalc-custom').value.replace(/[^0-9.]/g,'');
+    var peopleVal = document.getElementById('tipcalc-people').value.replace(/[^0-9]/g,'');
+    var taxVal = document.getElementById('tipcalc-tax').value.replace(/[^0-9.]/g,'');
+    var errEl = document.getElementById('tipcalc-error');
+    var resEl = document.getElementById('tipcalc-result');
+    errEl.style.display='none'; resEl.style.display='none';
+
+    var bill = parseFloat(billVal);
+    if (!billVal || isNaN(bill) || bill <= 0) { errEl.textContent='⚠️ Please enter a valid bill amount.'; errEl.style.display='block'; return; }
+    var pct = customVal ? parseFloat(customVal) : _tipcalcPct;
+    if (isNaN(pct)||pct<0||pct>100) { errEl.textContent='⚠️ Tip percentage must be between 0 and 100.'; errEl.style.display='block'; return; }
+    var people = peopleVal ? parseInt(peopleVal, 10) : 1;
+    if (people < 1) people = 1;
+    var taxRate = taxVal ? parseFloat(taxVal)/100 : 0;
+
+    var tipAmt = bill * (pct/100);
+    var taxAmt = bill * taxRate;
+    var total = bill + tipAmt + taxAmt;
+    var perPerson = total / people;
+    var tipPerPerson = tipAmt / people;
+
+    document.getElementById('tipcalc-main-result').textContent = tcFmt(total);
+    document.getElementById('tipcalc-sub-result').textContent = 'Total bill with ' + pct + '% tip' + (taxRate>0?' + '+( taxRate*100).toFixed(2)+'% tax':'');
+    document.getElementById('tipcalc-grid').innerHTML =
+      '<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Subtotal</div><div class="tipcalc-grid-val">'+tcFmt(bill)+'</div></div>' +
+      '<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Tip ('+pct+'%)</div><div class="tipcalc-grid-val">'+tcFmt(tipAmt)+'</div></div>' +
+      (taxAmt>0?'<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Tax</div><div class="tipcalc-grid-val">'+tcFmt(taxAmt)+'</div></div>':'<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Total</div><div class="tipcalc-grid-val">'+tcFmt(total)+'</div></div>') +
+      '<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Per Person (÷'+people+')</div><div class="tipcalc-grid-val">'+tcFmt(perPerson)+'</div></div>' +
+      '<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Tip / Person</div><div class="tipcalc-grid-val">'+tcFmt(tipPerPerson)+'</div></div>' +
+      (taxAmt>0?'<div class="tipcalc-grid-item"><div class="tipcalc-grid-label">Grand Total</div><div class="tipcalc-grid-val">'+tcFmt(total)+'</div></div>':'');
+    resEl.style.display='block';
+    window._tipcalcText = 'Bill: '+tcFmt(bill)+' | Tip ('+pct+'%): '+tcFmt(tipAmt)+' | Total: '+tcFmt(total)+(people>1?' | Per person: '+tcFmt(perPerson):'');
+  };
+  window.tipcalcReset = function() {
+    ['tipcalc-bill','tipcalc-custom','tipcalc-people','tipcalc-tax'].forEach(function(id){document.getElementById(id).value='';});
+    _tipcalcPct = 18;
+    document.querySelectorAll('.tipcalc-pct-btn').forEach(function(b,i){b.classList.toggle('active', i===2);});
+    document.getElementById('tipcalc-error').style.display='none';
+    document.getElementById('tipcalc-result').style.display='none';
+  };
+  window.tipcalcCopy = function() {
+    if (!window._tipcalcText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._tipcalcText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._tipcalcText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  ['tipcalc-bill','tipcalc-custom','tipcalc-people','tipcalc-tax'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function(e) { e.target.value = e.target.value.replace(id==='tipcalc-people'?/[^0-9]/g:/[^0-9.]/g,''); });
+  });
+  document.getElementById('tipcalc-custom').addEventListener('input', function() {
+    document.querySelectorAll('.tipcalc-pct-btn').forEach(function(b){b.classList.remove('active');});
+  });
+})();
+</script>

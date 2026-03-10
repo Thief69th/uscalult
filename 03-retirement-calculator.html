@@ -1,0 +1,253 @@
+<!-- ============================================================
+     RETIREMENT AGE CALCULATOR (US)
+     Blogger-safe: scoped CSS (.retcalc-widget), unique JS names
+     ============================================================ -->
+
+<style>
+.retcalc-widget *, .retcalc-widget *::before, .retcalc-widget *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.retcalc-widget {
+  font-family: 'Palatino Linotype', 'Palatino', Georgia, serif;
+  background: #f4fdf5;
+  border-radius: 20px;
+  box-shadow: 0 6px 38px rgba(10,90,40,0.12);
+  max-width: 580px;
+  margin: 32px auto;
+  padding: 40px 36px 36px;
+  border: 1.5px solid #b8dfc0;
+}
+.retcalc-widget h2 { font-size: 1.5rem; color: #0d3d20; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.retcalc-widget .retcalc-desc { font-size: 0.97rem; color: #3a7050; margin-bottom: 26px; line-height: 1.6; }
+.retcalc-widget label { display: block; font-size: 0.83rem; font-weight: 800; color: #0d3d20; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+.retcalc-widget input[type="text"], .retcalc-widget select {
+  width: 100%; padding: 13px 14px; font-size: 0.97rem; font-family: inherit;
+  border: 2px solid #a8d8b0; border-radius: 10px; background: #fff; color: #0d3d20;
+  outline: none; transition: border-color 0.2s; margin-bottom: 20px; appearance: none;
+}
+.retcalc-widget input:focus, .retcalc-widget select:focus { border-color: #1a8040; }
+.retcalc-widget .retcalc-row { display: flex; gap: 16px; }
+.retcalc-widget .retcalc-col { flex: 1; }
+.retcalc-widget .retcalc-btns { display: flex; gap: 12px; margin-bottom: 22px; }
+.retcalc-widget button { flex: 1; padding: 14px; font-size: 0.97rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; }
+.retcalc-widget .retcalc-btn-calc { background: linear-gradient(135deg, #1a7040 0%, #2ead60 100%); color: #fff; box-shadow: 0 4px 18px rgba(26,112,64,0.28); }
+.retcalc-widget .retcalc-btn-calc:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(26,112,64,0.38); }
+.retcalc-widget .retcalc-btn-reset { background: #e0f4e8; color: #3a7050; border: 1.5px solid #a8d8b0; }
+.retcalc-widget .retcalc-btn-reset:hover { background: #c8ead4; }
+.retcalc-widget .retcalc-error { display: none; background: #fff0f2; border: 1.5px solid #f0a0a8; color: #c02030; border-radius: 9px; padding: 12px 16px; font-size: 0.91rem; margin-bottom: 16px; }
+.retcalc-widget .retcalc-result { display: none; background: linear-gradient(135deg, #e8f8ee 0%, #d4f0df 100%); border: 1.5px solid #5ac880; border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+.retcalc-widget .retcalc-result-main { font-size: 1.9rem; font-weight: 800; color: #1a7040; text-align: center; margin-bottom: 10px; }
+.retcalc-widget .retcalc-result-detail { font-size: 0.93rem; color: #3a7050; text-align: center; line-height: 1.75; }
+.retcalc-widget .retcalc-copy-btn { display: block; width: 100%; padding: 11px; font-size: 0.88rem; font-weight: 700; background: #fff; color: #1a7040; border: 2px solid #1a7040; border-radius: 9px; cursor: pointer; margin-top: 12px; transition: background 0.2s, color 0.2s; }
+.retcalc-widget .retcalc-copy-btn:hover { background: #1a7040; color: #fff; }
+.retcalc-widget .retcalc-steps { display: none; background: #d8f0e0; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+.retcalc-widget .retcalc-steps h3 { font-size: 0.85rem; font-weight: 800; color: #0d3d20; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.retcalc-widget .retcalc-steps ol { padding-left: 18px; }
+.retcalc-widget .retcalc-steps li { font-size: 0.91rem; color: #2d6040; margin-bottom: 6px; line-height: 1.5; }
+.retcalc-widget .retcalc-info { background: #fffde8; border: 1.5px solid #f0e080; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; font-size: 0.88rem; color: #7a6a00; line-height: 1.6; }
+.retcalc-widget .retcalc-how { border-top: 1.5px solid #b8dfc0; padding-top: 22px; margin-top: 22px; }
+.retcalc-widget .retcalc-how h3 { font-size: 1rem; font-weight: 800; color: #0d3d20; margin-bottom: 10px; }
+.retcalc-widget .retcalc-how p { font-size: 0.91rem; color: #3a7050; line-height: 1.65; }
+.retcalc-widget .retcalc-faq { border-top: 1.5px solid #b8dfc0; padding-top: 22px; margin-top: 22px; }
+.retcalc-widget .retcalc-faq h3 { font-size: 1rem; font-weight: 800; color: #0d3d20; margin-bottom: 16px; }
+.retcalc-widget .retcalc-faq-item { margin-bottom: 14px; }
+.retcalc-widget .retcalc-faq-q { font-size: 0.93rem; font-weight: 700; color: #0d3d20; margin-bottom: 4px; }
+.retcalc-widget .retcalc-faq-a { font-size: 0.9rem; color: #3a7050; line-height: 1.6; }
+@media (max-width: 480px) {
+  .retcalc-widget { padding: 22px 16px; }
+  .retcalc-widget h2 { font-size: 1.2rem; }
+  .retcalc-widget .retcalc-row { flex-direction: column; gap: 0; }
+  .retcalc-widget .retcalc-result-main { font-size: 1.5rem; }
+}
+</style>
+
+<div class="retcalc-widget" role="main" aria-label="Retirement Age Calculator">
+  <h2>Retirement Age Calculator – When Can You Retire in the US?</h2>
+  <p class="retcalc-desc">Find out exactly when you can retire based on your birth year and preferred Social Security claiming age. Uses official SSA full retirement age guidelines for 2024.</p>
+
+  <div class="retcalc-info">
+    ℹ️ <strong>Social Security FRA:</strong> Born 1943–1954: 66 | Born 1955–1959: 66 + 2 months per year | Born 1960+: 67. Early retirement at 62 reduces benefits; delayed retirement up to 70 increases benefits.
+  </div>
+
+  <label for="retcalc-dob">Your Date of Birth (MM/DD/YYYY)</label>
+  <input type="text" id="retcalc-dob" placeholder="e.g. 05/20/1975" maxlength="10" aria-label="Date of Birth" />
+
+  <div class="retcalc-row">
+    <div class="retcalc-col">
+      <label for="retcalc-retire-age">Desired Retirement Age</label>
+      <select id="retcalc-retire-age" aria-label="Retirement Age">
+        <option value="62">62 – Early (reduced benefits)</option>
+        <option value="63">63</option>
+        <option value="64">64</option>
+        <option value="65">65 – Medicare eligible</option>
+        <option value="66">66</option>
+        <option value="fra">Full Retirement Age (FRA)</option>
+        <option value="67">67</option>
+        <option value="68">68</option>
+        <option value="69">69</option>
+        <option value="70">70 – Maximum benefit</option>
+      </select>
+    </div>
+    <div class="retcalc-col">
+      <label for="retcalc-current-savings">Current Savings (optional, $)</label>
+      <input type="text" id="retcalc-current-savings" placeholder="e.g. 150000" aria-label="Current Savings" />
+    </div>
+  </div>
+
+  <div class="retcalc-error" id="retcalc-error" role="alert" aria-live="polite"></div>
+
+  <div class="retcalc-btns">
+    <button class="retcalc-btn-calc" onclick="retcalcCalculate()" aria-label="Calculate Retirement">Calculate Retirement Date</button>
+    <button class="retcalc-btn-reset" onclick="retcalcReset()" aria-label="Reset">Reset</button>
+  </div>
+
+  <div class="retcalc-result" id="retcalc-result" aria-live="polite">
+    <div class="retcalc-result-main" id="retcalc-main-result"></div>
+    <div class="retcalc-result-detail" id="retcalc-detail-result"></div>
+    <button class="retcalc-copy-btn" onclick="retcalcCopy()" aria-label="Copy Result">📋 Copy Result</button>
+  </div>
+
+  <div class="retcalc-steps" id="retcalc-steps">
+    <h3>Step-by-Step Breakdown</h3>
+    <ol id="retcalc-steps-list"></ol>
+  </div>
+
+  <div class="retcalc-how">
+    <h3>How This Retirement Calculator Works</h3>
+    <p>Enter your date of birth and your desired retirement age. The calculator adds those years to your birthday to find your projected retirement date, then counts how many years and months remain from today. Social Security FRA rules per the SSA are used for the "FRA" option. This tool is for planning purposes only — consult a financial advisor for personalized retirement advice.</p>
+  </div>
+
+  <div class="retcalc-faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="retcalc-faq-item">
+      <div class="retcalc-faq-q">What is the full retirement age (FRA) in the United States?</div>
+      <div class="retcalc-faq-a">Your FRA depends on your birth year. Those born in 1960 or later have an FRA of 67. Those born between 1955 and 1959 have an FRA between 66 and 67. This calculator automatically determines your FRA.</div>
+    </div>
+    <div class="retcalc-faq-item">
+      <div class="retcalc-faq-q">Can I retire at 62 and still collect Social Security?</div>
+      <div class="retcalc-faq-a">Yes, but your monthly benefit will be permanently reduced — by up to 30% if you're more than 36 months early. Use this calculator to see when early retirement would be.</div>
+    </div>
+    <div class="retcalc-faq-item">
+      <div class="retcalc-faq-q">What happens if I delay retirement past my FRA?</div>
+      <div class="retcalc-faq-a">Your Social Security benefit grows by 8% per year for each year you delay past your FRA, up to age 70, when it maxes out.</div>
+    </div>
+    <div class="retcalc-faq-item">
+      <div class="retcalc-faq-q">When am I eligible for Medicare?</div>
+      <div class="retcalc-faq-a">Most Americans become eligible for Medicare at age 65, regardless of when they choose to start collecting Social Security.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function retcalcParse(str) {
+    if (!str) return null;
+    var p = str.trim().split('/');
+    if (p.length!==3) return null;
+    var m=parseInt(p[0],10), d=parseInt(p[1],10), y=parseInt(p[2],10);
+    if (isNaN(m)||isNaN(d)||isNaN(y)||m<1||m>12||d<1||d>31||y<1900||y>2006) return null;
+    var dt = new Date(y,m-1,d);
+    if (dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d) return null;
+    return dt;
+  }
+  function retcalcFRA(birthYear) {
+    if (birthYear <= 1954) return { years: 66, months: 0 };
+    if (birthYear === 1955) return { years: 66, months: 2 };
+    if (birthYear === 1956) return { years: 66, months: 4 };
+    if (birthYear === 1957) return { years: 66, months: 6 };
+    if (birthYear === 1958) return { years: 66, months: 8 };
+    if (birthYear === 1959) return { years: 66, months: 10 };
+    return { years: 67, months: 0 };
+  }
+  function retcalcMonthName(m) {
+    return ['January','February','March','April','May','June','July','August','September','October','November','December'][m];
+  }
+  function retcalcFmtMoney(v) {
+    var n = parseFloat(v.replace(/[^0-9.]/g,''));
+    return isNaN(n) ? null : '$' + n.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+
+  window.retcalcCalculate = function() {
+    var dobVal = document.getElementById('retcalc-dob').value;
+    var retAgeVal = document.getElementById('retcalc-retire-age').value;
+    var savingsVal = document.getElementById('retcalc-current-savings').value;
+    var errEl = document.getElementById('retcalc-error');
+    var resEl = document.getElementById('retcalc-result');
+    var stEl = document.getElementById('retcalc-steps');
+    errEl.style.display='none'; resEl.style.display='none'; stEl.style.display='none';
+
+    if (!dobVal) { errEl.textContent='⚠️ Please enter your date of birth.'; errEl.style.display='block'; return; }
+    var dob = retcalcParse(dobVal);
+    if (!dob) { errEl.textContent='⚠️ Invalid date. Use MM/DD/YYYY. Birth year should be between 1900 and 2006.'; errEl.style.display='block'; return; }
+
+    var fra = retcalcFRA(dob.getFullYear());
+    var retYears, retMonths = 0, label;
+    if (retAgeVal === 'fra') {
+      retYears = fra.years; retMonths = fra.months; label = 'Full Retirement Age (FRA)';
+    } else {
+      retYears = parseInt(retAgeVal, 10); label = 'Age ' + retYears;
+    }
+
+    var retDate = new Date(dob.getFullYear() + retYears, dob.getMonth() + retMonths, dob.getDate());
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var currentAge = today.getFullYear() - dob.getFullYear();
+    var cmAdj = today.getMonth() - dob.getMonth();
+    if (cmAdj < 0 || (cmAdj===0 && today.getDate() < dob.getDate())) currentAge--;
+
+    var already = retDate <= today;
+    var diffMs = already ? 0 : retDate - today;
+    var diffDays = Math.ceil(diffMs/86400000);
+    var diffYears = 0, diffMo = 0;
+    if (!already) {
+      diffYears = retDate.getFullYear() - today.getFullYear();
+      diffMo = retDate.getMonth() - today.getMonth();
+      if (retDate.getDate() < today.getDate()) diffMo--;
+      if (diffMo < 0) { diffYears--; diffMo += 12; }
+    }
+
+    var mainTxt = already ? '🎉 You have already reached retirement age!' :
+      retcalcMonthName(retDate.getMonth()) + ' ' + retDate.getFullYear();
+    document.getElementById('retcalc-main-result').textContent = mainTxt;
+
+    var savings = savingsVal ? retcalcFmtMoney(savingsVal) : null;
+    var detail = 'Retirement option: <strong>' + label + '</strong><br>' +
+      'Your retirement date: <strong>' + retcalcMonthName(retDate.getMonth()) + ' ' + retDate.getDate() + ', ' + retDate.getFullYear() + '</strong><br>' +
+      'Current age: <strong>' + currentAge + ' years old</strong><br>';
+    if (!already) detail += 'Time remaining: <strong>' + diffYears + ' yr' + (diffYears!==1?'s':'') + ', ' + diffMo + ' month' + (diffMo!==1?'s':'') + ' (' + diffDays.toLocaleString() + ' days)</strong><br>';
+    detail += 'Your SSA Full Retirement Age: <strong>' + fra.years + (fra.months > 0 ? ' yrs ' + fra.months + ' mo' : ' years') + '</strong>';
+    if (savings) detail += '<br>Current savings: <strong>' + savings + '</strong>';
+    document.getElementById('retcalc-detail-result').innerHTML = detail;
+
+    var sl = document.getElementById('retcalc-steps-list');
+    sl.innerHTML = '<li>Date of birth: <strong>' + retcalcMonthName(dob.getMonth()) + ' ' + dob.getDate() + ', ' + dob.getFullYear() + '</strong></li>' +
+      '<li>Chosen retirement option: <strong>' + label + '</strong></li>' +
+      '<li>Add ' + retYears + ' years' + (retMonths>0?' and '+retMonths+' months':'') + ' to DOB → retirement date: <strong>' + retcalcMonthName(retDate.getMonth()) + ' ' + retDate.getDate() + ', ' + retDate.getFullYear() + '</strong></li>' +
+      '<li>Current age today: <strong>' + currentAge + '</strong></li>' +
+      (already ? '<li>Status: <strong>Already retired or eligible</strong></li>' : '<li>Years/months remaining: <strong>' + diffYears + ' yr, ' + diffMo + ' mo (' + diffDays.toLocaleString() + ' days)</strong></li>') +
+      '<li>SSA FRA for birth year ' + dob.getFullYear() + ': <strong>' + fra.years + (fra.months>0?' yrs '+fra.months+' mo':'') + '</strong></li>';
+    resEl.style.display='block'; stEl.style.display='block';
+    window._retcalcText = 'Retirement Date: ' + retcalcMonthName(retDate.getMonth())+' '+retDate.getFullYear() + ' | ' + label + (already?'' : ' | '+diffYears+' yrs '+diffMo+' mo remaining');
+  };
+  window.retcalcReset = function() {
+    document.getElementById('retcalc-dob').value='';
+    document.getElementById('retcalc-retire-age').value='fra';
+    document.getElementById('retcalc-current-savings').value='';
+    document.getElementById('retcalc-error').style.display='none';
+    document.getElementById('retcalc-result').style.display='none';
+    document.getElementById('retcalc-steps').style.display='none';
+  };
+  window.retcalcCopy = function() {
+    if (!window._retcalcText) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(window._retcalcText).then(function(){alert('Copied!');});
+    else { var t=document.createElement('textarea'); t.value=window._retcalcText; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('Copied!'); }
+  };
+  document.getElementById('retcalc-dob').addEventListener('input', function(e) {
+    var v=e.target.value.replace(/\D/g,'');
+    if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2);
+    if(v.length>5) v=v.slice(0,5)+'/'+v.slice(5,9);
+    e.target.value=v;
+  });
+  document.getElementById('retcalc-current-savings').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/[^0-9.]/g,'');
+  });
+})();
+</script>
